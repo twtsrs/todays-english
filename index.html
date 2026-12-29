@@ -3,15 +3,15 @@
 <title>오늘의 영어</title>
 <meta name="claude:search" content="A large-print English vocabulary app for Korean-speaking seniors who are complete beginners. Pick 1 to 10 words a day, hear each word and a short sentence read slowly, repeat along, record your voice and get pronunciation feedback. Rose-pink picture cards, a word book of more than 260 everyday words in 17 topics such as numbers, weather, food, family, home and animals, and a daily phone calendar reminder. 영어단어장, 왕초보 영어, flashcards.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#fbc4d0">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="rose-192.png"><meta name="apple-mobile-web-app-title" content="로즈"><link rel="apple-touch-icon" href="rose-192.png"><meta name="theme-color" content="#fbc4d0"><script>try{if(localStorage.getItem("todays-english-theme")==="dark")document.documentElement.classList.add("dark")}catch{}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&text=%F0%9F%A9%B7%F0%9F%9B%9E%F0%9F%AB%98%F0%9F%AA%A8%F0%9F%AA%9E%F0%9F%AA%9F%F0%9F%AA%B4&display=swap">
 <style>
-:root{color-scheme:light dark;
+:root{color-scheme:only light;
 --bg:light-dark(#fff,#1e0d13);--ink:light-dark(#2a0f18,#fdeef1);--soft:light-dark(#6b4350,#dcb4bf);
 --petal:light-dark(#fbc4d0,#5a1a2e);--rose:light-dark(#b0103a,#ff8fa9);--onrose:light-dark(#fff,#2a0610);
 --leaf:light-dark(#17603a,#7fd3a0);--onleaf:light-dark(#fff,#062012);--line:light-dark(#d9a5b2,#7d4656);--card:light-dark(#fff,#30141e)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root.dark{color-scheme:only dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 21px/1.5 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;display:flex;flex-direction:column}
@@ -112,10 +112,11 @@ dialog::backdrop{background:#2a0f18bb}dialog .pic{font-size:100px;line-height:1.
  <p>앞으로 30일 동안, 정한 시간이 되면 <b>그날의 단어</b>가 휴대폰 달력 알림으로 뜹니다.</p>
  <button class="go wide" id="ics">30일 단어 알림 파일 받기</button><p class="note" id="icsmsg" style="margin-top:10px" role="status">받은 파일을 열고 ‘추가’를 누르세요. 시간, 단어 개수, 주제를 바꾸면 다시 받으세요.</p>
  <p class="gap"><a class="btn wide" id="gcal" target="_blank" rel="noopener">구글 달력에 매일 알림 넣기</a></p>
- <h2>소리가 잘 나는지 확인</h2><div class="row" id="voices"><button data-m="claude">목소리 1 들어 보기</button><button data-m="device">목소리 2 들어 보기</button></div><p class="note" id="testmsg" role="status" style="margin-top:10px">둘 다 눌러 보고, 잘 들리는 쪽을 마지막에 누르세요. 그 목소리로 계속 읽어 드려요.</p>
+ <h2>화면 밝기</h2><div class="row gap" id="theme"><button data-h="light">밝게</button><button data-h="dark">어둡게</button></div>
+ <h2>소리가 잘 나는지 확인</h2><div class="row" id="voices"><button data-m="claude">큰 목소리</button><button data-m="device">휴대폰 목소리</button></div><p class="note" id="testmsg" role="status" style="margin-top:10px">둘 다 눌러 보고, 잘 들리는 쪽을 마지막에 누르세요. ‘큰 목소리’가 더 크게 나와요.</p>
 </div></section>
 </main>
-<nav id="nav"><button data-v="home">오늘의 영어</button><button data-v="words">단어장</button><button data-v="alarm">알림</button></nav>
+<nav id="nav"><button data-v="home">오늘의 영어</button><button data-v="words">단어장</button><button data-v="alarm">설정</button></nav>
 <dialog id="ring"><div class="pic" aria-hidden="true">🌹</div><h2>영어 공부할 시간이에요</h2><p id="ringw"></p><button class="go" id="ringgo">시작하기</button><button id="ringno">나중에 하기</button></dialog>
 <script>
 {
@@ -448,10 +449,21 @@ async function viaDevice(text,rate,my){if(synthDead)return false;const vs=speech
 async function viaClaude(text,rate,my){if(!tts)await Promise.race([ttsReady,wait(4000)]);if(my!==job)return true;if(!tts)return false;
  ttsOn=true;try{await tts.speak(text,{rate:Math.max(.7,rate),language:'en'});return true}catch(e){return e?.code==='viewer_stopped'}finally{if(my===job)ttsOn=false}}
 // Claude 안에서는 Claude 목소리를 먼저, 안 되면 기기 목소리를 씁니다. 알림 화면에서 바꿀 수 있습니다.
-async function speak(text,rate){const my=job,order=mode==='device'||!window.claude?.use||(!tts&&mode!=='claude'&&!synthDead)?[viaDevice,viaClaude]:[viaClaude,viaDevice];
+// 미리 만든 큰 소리 파일: 단어-w(천천히) -n(보통) -s(문장)
+const player=new Audio();player.preload='auto';
+function viaFile(text,rate,my){const w=W.find(w=>w.en===text||w.s===text);if(!w||window.claude)return Promise.resolve(false);
+ const f='audio/'+w.en.toLowerCase()+(w.s===text?'-s':rate<.7?'-w':'-n')+'.mp3';
+ return new Promise(res=>{let done=false;const fin=x=>{if(done)return;done=true;clearTimeout(t);player.onended=player.onerror=player.onpause=null;res(my!==job||x)};
+  const t=setTimeout(()=>{const x=player.currentTime>0;player.pause();fin(x)},12000);
+  player.onended=()=>fin(true);player.onerror=()=>fin(false);player.onpause=()=>{if(my!==job)fin(true)};
+  player.src=f;player.volume=1;player.preservesPitch=true;player.defaultPlaybackRate=player.playbackRate=f.includes('-w.')?.78:f.includes('-s.')?.82:1;audio=player;player.play().catch(()=>fin(false))})}
+async function speak(text,rate){const my=job;if(mode!=='device'){if(await viaFile(text,rate,my))return true;if(my!==job)return true}
+ const order=mode==='device'||!window.claude?.use||(!tts&&mode!=='claude'&&!synthDead)?[viaDevice,viaClaude]:[viaClaude,viaDevice];
  for(const f of order){if(await f(text,rate,my))return true;if(my!==job)return true}return false}
-const NOSOUND='<b>소리가 나오지 않아요</b><p>음량을 올리고, 아래 ‘알림’ 화면 맨 밑에서 다른 목소리를 골라 보세요.</p>';
-async function play(text,rate){stopMic();hush();msg('');const my=job;if(!await speak(text,rate)&&my===job)msg(NOSOUND)}
+const NOSOUND='<b>소리가 나오지 않아요</b><p>음량을 올리고, 아래 ‘설정’ 화면 맨 밑에서 다른 목소리를 골라 보세요.</p>';
+const TIMES=2; // 한 번 누르면 읽어 주는 횟수
+async function play(text,rate){stopMic();hush();msg('');const my=job;
+ for(let k=0;k<TIMES;k++){if(k){await wait(900);if(my!==job)return}if(!await speak(text,rate)){if(my===job)msg(NOSOUND);return}if(my!==job)return}}
 
 /* ---------- 화면 ---------- */
 let L=null; // {ids,i,d,off,one}
@@ -540,7 +552,8 @@ function check(k){if(sr){const same=sr.k===k,r=sr.r;if(same){try{r.stop()}catch{
 /* ---------- 알림 ---------- */
 const PRE=[['아침 9시','09:00'],['낮 2시','14:00'],['저녁 7시','19:00']];
 const stamp=(d,t)=>iso(d).replace(/-/g,'')+'T'+t.replace(':','')+'00';
-function voiceUI(){$('voices').querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.m===mode);if(b.dataset.m==='claude')b.hidden=!window.claude?.use})}
+function voiceUI(){$('voices').querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.m===(mode||'claude'));})}
+function theme(t){const d=t==='dark';document.documentElement.classList.toggle('dark',d);document.querySelector('meta[name=theme-color]').content=d?'#5a1a2e':'#fbc4d0';$('theme').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.h==='dark')===d))}
 function alarm(){voiceUI();$('time').value=S.time;$('presets').innerHTML=PRE.map(([l,t])=>`<button data-t="${t}">${l}</button>`).join('');
  const s=stamp(plus(0),S.time),e=new Date();e.setHours(...S.time.split(':').map(Number),0,0);e.setMinutes(e.getMinutes()+15);const ends=stamp(e,String(e.getHours()).padStart(2,'0')+':'+String(e.getMinutes()).padStart(2,'0'));
  $('gcal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('🌹 오늘의 영어 공부할 시간')+'&dates='+s+'/'+ends+'&recur='+encodeURIComponent('RRULE:FREQ=DAILY')+'&details='+encodeURIComponent('오늘의 영어 앱을 열어 천천히 따라 해 보세요. '+APP_URL)}
@@ -578,8 +591,10 @@ $('q').addEventListener('input',list);
 const setTime=t=>{if(!t)return;S.time=t;save();alarm()};
 $('time').addEventListener('change',e=>setTime(e.target.value));on('presets',e=>setTime(e.target.dataset.t));
 on('ics',getIcs);on('voices',async e=>{const b=e.target.closest('[data-m]');if(!b)return;hush();const my=job;mode=b.dataset.m;try{localStorage.setItem('todays-english-voice',mode)}catch{}voiceUI();
- $('testmsg').textContent='소리를 준비하고 있어요.';const ok=await (mode==='device'?viaDevice:viaClaude)('rose',.5,my);if(my!==job)return;
+ $('testmsg').textContent='소리를 준비하고 있어요.';const ok=await (mode==='device'?viaDevice:window.claude?viaClaude:viaFile)('rose',.5,my);if(my!==job)return;
  $('testmsg').textContent=ok?'‘로우즈’ 하고 들렸나요? 안 들렸으면 음량을 올리거나 다른 목소리를 눌러 보세요.':'이 목소리는 여기서 쓸 수 없어요. 다른 목소리를 눌러 주세요.'});
+on('theme',e=>{const h=e.target.dataset.h;if(h){try{localStorage.setItem('todays-english-theme',h)}catch{}theme(h)}});
+theme(document.documentElement.classList.contains('dark')?'dark':'light');
 on('ringgo',()=>{$('ring').close();begin()});on('ringno',()=>{hush();$('ring').close()});
 home();alarm();
 if(!window.claude&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
