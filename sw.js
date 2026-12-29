@@ -1,6 +1,6 @@
 // 화면은 인터넷이 되면 항상 새 버전을 쓰고, 소리 파일은 한 번 받으면 저장해 두고 씁니다.
 const C='todays-english',A='rose-audio-1';
-self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','manifest.webmanifest','app-192.png','app-512.png'])))});
+self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','today.webmanifest','today-192.png','today-512.png'])))});
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 async function sound(r){const c=await caches.open(A);let x=await c.match(r.url);
  if(!x){x=await fetch(r.url);if(x.status!==200)return x;await c.put(r.url,x.clone())}
