@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
-<title>오늘의 영어</title>
+<title>로즈</title>
 <meta name="claude:search" content="A large-print English vocabulary app for Korean-speaking seniors who are complete beginners. Pick 1 to 10 words a day, hear each word and a short sentence read slowly, repeat along, record your voice and get pronunciation feedback. Rose-pink picture cards, a word book of more than 260 everyday words in 17 topics such as numbers, weather, food, family, home and animals, and a daily phone calendar reminder. 영어단어장, 왕초보 영어, flashcards.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="rose-192.png"><meta name="apple-mobile-web-app-title" content="로즈"><link rel="apple-touch-icon" href="rose-192.png"><meta name="theme-color" content="#fbc4d0"><script>try{if(localStorage.getItem("todays-english-theme")==="dark")document.documentElement.classList.add("dark")}catch{}</script>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="rose-192.png"><meta name="application-name" content="로즈"><meta name="apple-mobile-web-app-title" content="로즈"><link rel="apple-touch-icon" href="rose-192.png"><meta name="theme-color" content="#fbc4d0"><script>try{if(localStorage.getItem("todays-english-theme")==="dark")document.documentElement.classList.add("dark")}catch{}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&text=%F0%9F%A9%B7%F0%9F%9B%9E%F0%9F%AB%98%F0%9F%AA%A8%F0%9F%AA%9E%F0%9F%AA%9F%F0%9F%AA%B4&display=swap">
 <style>
@@ -45,6 +45,7 @@ nav [aria-current]{background:var(--rose);color:var(--onrose)}
 #preview{display:flex;flex-wrap:wrap;gap:14px 26px;list-style:none;padding:0;margin:22px 0 0;font-size:25px;font-weight:700}#preview b{display:block;font-size:29px;line-height:1.25;color:var(--rose)}
 @media(max-width:560px){#count{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1 span{display:block;font-size:.62em;margin-top:8px}.nm{color:var(--rose);font-size:24px;font-weight:800}#step{white-space:nowrap}
 .top button{white-space:nowrap;flex:none;min-height:48px;padding:4px 16px;background:none;border-color:var(--ink)}
 .pic,.e{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Noto Sans KR",sans-serif}
 #bar{height:12px;border-radius:6px;background:var(--bg);margin-top:12px;overflow:hidden}#bar i{display:block;height:100%;background:var(--rose)}
@@ -84,16 +85,16 @@ dialog::backdrop{background:#2a0f18bb}dialog .pic{font-size:100px;line-height:1.
 </style></head><body>
 <main id="main">
 <section id="home" class="on">
- <div class="petal"><div class="in"><div><h1>오늘의 영어</h1><p id="today"></p><p id="streak"></p></div><div class="pic" id="hpic" aria-hidden="true">🌹</div></div></div>
+ <div class="petal"><div class="in"><div><h1>로즈<span>오늘의 영어</span></h1><p id="today"></p><p id="streak"></p></div><div class="pic" id="hpic" aria-hidden="true">🌹</div></div></div>
  <div class="in"><h2>하루에 몇 단어 할까요?</h2><div id="count" role="group" aria-label="하루 단어 개수"></div>
  <button class="go wide" id="start"></button><ul id="preview" aria-label="오늘의 단어"></ul>
  <h2 style="margin-top:32px">어떤 단어를 배울까요?</h2><div class="cats" id="topic" role="group" aria-label="단어 주제"></div></div>
 </section>
 <section id="learn">
- <div class="petal"><div class="in" style="padding-bottom:0"><div class="top"><button id="quit">그만하기</button><span id="step"></span></div><div id="bar"><i></i></div></div>
+ <div class="petal"><div class="in" style="padding-bottom:0"><div class="top"><button id="quit">그만하기</button><b class="nm">로즈</b><span id="step"></span></div><div id="bar"><i></i></div></div>
  <div class="in" id="card"><div class="pic" id="pic" aria-hidden="true"></div><div id="read"></div><div class="en" id="word" lang="en"></div><div id="mean"></div></div></div>
  <div class="in">
-  <div class="row"><button class="go" id="slow"></button><button id="norm"></button></div>
+  <div class="row"><button class="go" id="norm"></button><button id="slow"></button></div>
   <button class="say wide" id="follow" style="margin-bottom:12px"></button>
   <div id="msg" role="status" aria-live="polite"></div>
   <div class="row"><button id="rec"></button><button id="check"></button></div>
@@ -104,7 +105,7 @@ dialog::backdrop{background:#2a0f18bb}dialog .pic{font-size:100px;line-height:1.
  </div>
 </section>
 <section id="done"><div class="petal"><div class="in" id="fin"><div class="pic" aria-hidden="true">💐</div><h1>참 잘하셨어요!</h1><p id="finmsg" style="margin-top:12px"></p></div></div>
- <div class="in"><button class="go wide" id="again">처음부터 한 번 더</button><button class="wide" id="more" style="margin-top:12px">다음 단어 미리 배우기</button><button class="wide" id="tohome" style="margin-top:12px">처음 화면으로</button></div></section>
+ <div class="in"><button class="go wide" id="again">처음부터 한 번 더</button><button class="wide" id="more" style="margin-top:12px">새 단어 더 배우기</button><button class="wide" id="tohome" style="margin-top:12px">처음 화면으로</button></div></section>
 <section id="words"><div class="in"><h2>단어장</h2><label for="q">단어 찾기</label><input id="q" type="search" placeholder="장미 또는 rose" autocomplete="off"><details id="fd"><summary>주제: <span id="fn">전체</span> (눌러서 바꾸기)</summary><div class="cats" id="fil" role="group" aria-label="주제별로 보기"></div></details><p class="note" id="cnt" style="margin-top:10px"></p><ul id="list"></ul></div></section>
 <section id="alarm"><div class="in"><h2>매일 몇 시에 알려 드릴까요?</h2>
  <label for="time">알림 시간</label><input type="time" id="time"><div class="three" id="presets"></div>
@@ -112,6 +113,7 @@ dialog::backdrop{background:#2a0f18bb}dialog .pic{font-size:100px;line-height:1.
  <p>앞으로 30일 동안, 정한 시간이 되면 <b>그날의 단어</b>가 휴대폰 달력 알림으로 뜹니다.</p>
  <button class="go wide" id="ics">30일 단어 알림 파일 받기</button><p class="note" id="icsmsg" style="margin-top:10px" role="status">받은 파일을 열고 ‘추가’를 누르세요. 시간, 단어 개수, 주제를 바꾸면 다시 받으세요.</p>
  <p class="gap"><a class="btn wide" id="gcal" target="_blank" rel="noopener">구글 달력에 매일 알림 넣기</a></p>
+ <h2>읽는 속도</h2><div class="row gap" id="pace"><button data-p="normal">보통</button><button data-p="slow">느리게</button></div>
  <h2>화면 밝기</h2><div class="row gap" id="theme"><button data-h="light">밝게</button><button data-h="dark">어둡게</button></div>
  <h2>소리가 잘 나는지 확인</h2><div class="row" id="voices"><button data-m="claude">큰 목소리</button><button data-m="device">휴대폰 목소리</button></div><p class="note" id="testmsg" role="status" style="margin-top:10px">둘 다 눌러 보고, 잘 들리는 쪽을 마지막에 누르세요. ‘큰 목소리’가 더 크게 나와요.</p>
 </div></section>
@@ -420,15 +422,25 @@ function save(){S.at=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}
 (async()=>{try{if(!window.claude?.use)return;const[db,u]=await Promise.all([claude.use('db'),claude.use('user')]);const id=await u?.id();if(!db||!id)return;
  const ref=db.doc('data/users/'+id+'/state'),sn=await ref.get();if(sn.metadata?.fromCache)return;
  const r=sn.exists?JSON.parse(JSON.stringify(sn.data())):null;
- if(good(r)){const done={...r.done,...S.done},days=[...new Set([...r.days,...S.days])].sort();const cur=S.cur;if(r.at>S.at)S={...S,...r,cur};S.done=done;S.days=days;try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}home();alarm()}
+ if(good(r)){const done={...r.done,...S.done},days=[...new Set([...r.days,...S.days])].sort();const cur=S.cur;if(r.at>S.at)S={...S,...r,cur};S.done=done;S.days=days;fixOrder();try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}home();alarm()}
  cloud=ref;if(S.at)push()}catch{}})();
 
-/* ---------- 오늘의 단어: 날짜마다 개수만큼 앞으로 ---------- */
-const posAt=n=>{const k=Math.max(0,day(iso(plus(n)))-day(S.anchor.d));return(S.anchor.pos+k*S.count)%pool(S.topic).length};
-const setAt=(n,off=0)=>Array.from({length:S.count},(_,i)=>{const p=pool(S.topic);return p[(posAt(n)+off+i)%p.length]});
-function setCount(c){S.anchor={d:today(),pos:posAt(0)};S.count=c;save();home()}
-
-function setTopic(t){S.topic=t;S.anchor={d:today(),pos:0};save();home()}
+/* ---------- 오늘의 단어: 주제 안에서 섞은 순서(S.order)대로, 배운 만큼 앞으로 ---------- */
+const IDX=new Map(W.map((w,i)=>[w.en,i]));
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const later=(a,b)=>a>b?a:b,dayAfter=s=>{const[y,m,d]=s.split('-').map(Number);return iso(new Date(y,m-1,d+1,12))};
+// 아직 안 배운 단어를 먼저, 배운 단어는 뒤에. 바로 앞에 본 단어가 또 처음에 오지 않게 합니다.
+function shuffle(){const p=pool(S.topic),last=S.order?.[0],n=mix(p.filter(i=>!S.done[W[i].en])),o=mix(p.filter(i=>S.done[W[i].en]));let a=[...n,...o].map(i=>W[i].en);if(a.length>1&&a[0]===last)a=[...a.slice(1),last];S.order=a;S.anchor={d:today(),pos:0}}
+function fixOrder(){const p=pool(S.topic);if(!Array.isArray(S.order)||S.order.length!==p.length||new Set(S.order).size!==p.length||p.some(i=>!S.order.includes(W[i].en)))shuffle()}
+fixOrder();
+const posAt=n=>{const k=Math.max(0,day(iso(plus(n)))-day(S.anchor.d));return(S.anchor.pos+k*S.count)%S.order.length};
+const setAt=n=>Array.from({length:S.count},(_,i)=>IDX.get(S.order[(posAt(n)+i)%S.order.length]));
+function setCount(c){S.anchor={d:later(S.anchor.d,today()),pos:posAt(0)};S.count=c;save();home()}
+function setTopic(t){S.topic=t;shuffle();save();home()}
+// 마치거나 중간에 멈추면, 본 단어 다음부터 이어집니다.
+function leave(n){const c=S.cur;S.cur=null;if(c?.fresh){const at=S.order.indexOf(c.ids[0]),k=n??c.i+1;
+ for(const e of c.ids.slice(0,k))S.done[e]=1;
+ if(at>=0){if(at+k>=S.order.length)shuffle();else S.anchor.pos=at+k;S.anchor.d=dayAfter(c.d)}}save()}
 
 /* ---------- 소리 ---------- */
 let tts=null,job=0,audio=null,synthDead=!('speechSynthesis'in window),mode='';
@@ -456,11 +468,13 @@ function viaFile(text,rate,my){const w=W.find(w=>w.en===text||w.s===text);if(!w|
  return new Promise(res=>{let done=false;const fin=x=>{if(done)return;done=true;clearTimeout(t);player.onended=player.onerror=player.onpause=null;res(my!==job||x)};
   const t=setTimeout(()=>{const x=player.currentTime>0;player.pause();fin(x)},12000);
   player.onended=()=>fin(true);player.onerror=()=>fin(false);player.onpause=()=>{if(my!==job)fin(true)};
-  player.src=f;player.volume=1;player.preservesPitch=true;player.defaultPlaybackRate=player.playbackRate=f.includes('-w.')?.78:f.includes('-s.')?.82:1;audio=player;player.play().catch(()=>fin(false))})}
+  player.src=f;player.volume=1;player.preservesPitch=true;player.defaultPlaybackRate=player.playbackRate=w.s===text&&rate>=.7?1.2:1;audio=player;player.play().catch(()=>fin(false))})}
 async function speak(text,rate){const my=job;if(mode!=='device'){if(await viaFile(text,rate,my))return true;if(my!==job)return true}
  const order=mode==='device'||!window.claude?.use||(!tts&&mode!=='claude'&&!synthDead)?[viaDevice,viaClaude]:[viaClaude,viaDevice];
  for(const f of order){if(await f(text,rate,my))return true;if(my!==job)return true}return false}
 const NOSOUND='<b>소리가 나오지 않아요</b><p>음량을 올리고, 아래 ‘설정’ 화면 맨 밑에서 다른 목소리를 골라 보세요.</p>';
+let slowly=false;try{slowly=localStorage.getItem('todays-english-pace')==='slow'}catch{}
+const pace=()=>slowly?.6:.85;
 const TIMES=2; // 한 번 누르면 읽어 주는 횟수
 async function play(text,rate){stopMic();hush();msg('');const my=job;
  for(let k=0;k<TIMES;k++){if(k){await wait(900);if(my!==job)return}if(!await speak(text,rate)){if(my===job)msg(NOSOUND);return}if(my!==job)return}}
@@ -480,25 +494,28 @@ function home(){const d=new Date(),ids=setAt(0);$('today').textContent=d.toLocal
  $('topic').innerHTML=cats(S.topic);
  $('start').textContent=`${S.count}단어 시작하기`;
  $('preview').innerHTML=ids.map(i=>`<li><b>${W[i].rd}</b><span class="en">${W[i].en}</span> ${W[i].ko}</li>`).join('')}
-function begin(off=0,i=0,quiet=false){L={ids:setAt(0,off),i,off};show('learn');card();if(!quiet)play(W[L.ids[L.i]].en,.5)}
+function begin(ids,i=0,quiet=false){const fresh=!ids;if(fresh&&S.cur)leave();L={ids:ids||setAt(0),i,fresh};show('learn');card();if(!quiet)auto()}
+const auto=()=>play(W[L.ids[L.i]].en,pace());
 function card(){const w=W[L.ids[L.i]],n=L.ids.length;hush();stopMic();msg('');
- $('step').textContent=L.one?'단어장':`${n}개 중 ${L.i+1}번째`;$('bar').firstChild.style.width=(L.i+1)/n*100+'%';
+ $('step').textContent=L.one?`단어장 ${L.i+1}/${n}`:`${n}개 중 ${L.i+1}번째`;$('bar').firstChild.style.width=(L.i+1)/n*100+'%';
  $('pic').textContent=w.pic;$('pic').classList.toggle('num',/^[\d가-힣]/.test(w.pic));$('word').textContent=w.en;$('read').textContent=w.rd;$('mean').textContent=w.ko;$('tip').textContent=T[w.t];
  $('sen').textContent=w.s;$('senread').textContent=w.sr;$('senmean').textContent=w.sk;
- $('prev').disabled=!L.i;$('prev').hidden=!!L.one;$('next').textContent=L.one?'단어장으로':L.i<n-1?'다음 단어':'오늘 공부 마치기';
- S.cur=L.one?null:{d:today(),off:L.off,i:L.i};save();$('main').scrollTop=0}
-function next(){if(L.one)return show('words');S.done[W[L.ids[L.i]].en]=1;
- if(L.i<L.ids.length-1){L.i++;card();play(W[L.ids[L.i]].en,.5);return}
- if(!S.days.includes(today()))S.days.push(today());S.cur=null;if(L.off){S.anchor={d:today(),pos:(posAt(0)+L.off)%pool(S.topic).length};L.off=0}save();home();
+ $('prev').disabled=!L.i;$('next').textContent=L.i<n-1?'다음 단어':L.one?'단어장으로':'오늘 공부 마치기';
+ S.cur=L.one?null:{d:today(),ids:L.ids.map(i=>W[i].en),i:L.i,fresh:L.fresh};save();$('main').scrollTop=0}
+function next(){S.done[W[L.ids[L.i]].en]=1;
+ if(L.i<L.ids.length-1){L.i++;card();auto();return}
+ if(L.one){save();list();return show('words')}
+ if(!S.days.includes(today()))S.days.push(today());leave(L.ids.length);home();
  $('finmsg').textContent=`${L.ids.length}단어를 마쳤어요: ${L.ids.map(i=>W[i].rd).join(', ')}`;show('done')}
-function list(){const q=$('q').value.trim().toLowerCase(),r=pool(fil).filter(i=>!q||W[i].en.toLowerCase().includes(q)||W[i].ko.includes(q)||W[i].rd.includes(q));
+let look=mix(W.map((w,i)=>i)),shownList=[];
+function list(){const q=$('q').value.trim().toLowerCase(),r=shownList=look.filter(i=>fil==='골고루'||W[i].c===fil).filter(i=>!q||W[i].en.toLowerCase().includes(q)||W[i].ko.includes(q)||W[i].rd.includes(q));
  $('fn').textContent=fil==='골고루'?'전체':fil;$('fil').innerHTML=cats(fil).replace('>골고루<','>전체<');
  $('cnt').textContent=q?(r.length?`${r.length}개 찾았어요.`:'찾는 단어가 없어요. 다른 말로 찾아보세요.'):`모두 ${r.length}단어, 배운 단어 ${r.filter(i=>S.done[W[i].en]).length}개`;
  $('list').innerHTML=r.map(i=>`<li><button data-i="${i}"><span class="e ${/^[\d가-힣]/.test(W[i].pic)?'num t':''}" aria-hidden="true">${W[i].pic}</span><span><b>${W[i].rd}</b><small><span class="en">${W[i].en}</span> ${W[i].ko}</small></span><em>${S.done[W[i].en]?'배웠어요':''}</em></button></li>`).join('')}
 
 /* ---------- 따라 하기 ---------- */
 async function follow(){stopMic();hush();const my=job,w=W[L.ids[L.i]].en;
- for(const[k,r]of[[1,.4],[2,.5],[3,.8]]){msg(`<b>잘 들어 보세요 (${k}/3)</b>`);if(!await speak(w,r)){if(my===job)msg(NOSOUND);return}if(my!==job)return;
+ for(const[k,r]of[1,2,3].map(k=>[k,pace()])){msg(`<b>잘 들어 보세요 (${k}/3)</b>`);if(!await speak(w,r)){if(my===job)msg(NOSOUND);return}if(my!==job)return;
   msg(`<b>따라 해 보세요</b><p class="big">${esc(W[L.ids[L.i]].rd)}</p><div id="time3"><i style="animation-duration:3.5s"></i></div>`);await wait(3500);if(my!==job)return}
  msg('<b>잘하셨어요!</b><p>이제 내 목소리를 녹음해 보세요.</p>')}
 
@@ -518,7 +535,7 @@ async function record(){if(mr){mr.stop();return}
   msg('<b>선생님 소리와 내 소리를 비교해 보세요</b><p id="who">먼저 선생님 소리예요.</p><div class="row" style="margin:12px 0 0"><button id="mine">내 소리 듣기</button><button id="both">둘 다 듣기</button></div>');
   const me=()=>new Promise(r=>{audio=new Audio(url);audio.onended=r;audio.onerror=r;audio.onpause=r;audio.play().catch(r)});
   const who=t=>{if($('who'))$('who').textContent=t};
-  const both=async()=>{const j=job;who('먼저 선생님 소리예요.');await speak(w.en,.6);if(j!==job)return;await wait(300);who('이번에는 내 소리예요.');await me();if(j===job)who('비슷했나요? 다시 녹음해도 좋아요.')};
+  const both=async()=>{const j=job;who('먼저 선생님 소리예요.');await speak(w.en,pace());if(j!==job)return;await wait(300);who('이번에는 내 소리예요.');await me();if(j===job)who('비슷했나요? 다시 녹음해도 좋아요.')};
   $('mine').onclick=()=>{hush();who('내 소리예요.');me()};$('both').onclick=()=>{hush();both()};
   if(j===job)both()};
  const tm=setTimeout(()=>mr===m&&m.stop(),8000);m.start();labels();
@@ -560,7 +577,7 @@ function alarm(){voiceUI();$('time').value=S.time;$('presets').innerHTML=PRE.map
 const fold=l=>{const E=new TextEncoder();let o='',n=0;for(const c of l){const b=E.encode(c).length;if(n+b>73){o+='\r\n ';n=1}o+=c;n+=b}return o};
 const it=s=>s.replace(/[\\;,]/g,'\\$&').replace(/\n/g,'\\n');
 function ics(){const now=new Date(),nowS=now.toISOString().replace(/[-:]|\.\d+/g,''),o=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//todays-english//KO','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
- const[h,m]=S.time.split(':').map(Number),from=now.getHours()*60+now.getMinutes()>=h*60+m?1:0;
+ const[h,m]=S.time.split(':').map(Number),from=S.anchor.d>today()||now.getHours()*60+now.getMinutes()>=h*60+m?1:0;
  for(let k=from;k<from+30;k++){const d=plus(k),ws=setAt(k).map(i=>W[i]);
   o.push('BEGIN:VEVENT','UID:english-'+iso(d)+'@todays-english','DTSTAMP:'+nowS,'SEQUENCE:'+Math.floor(now/1000)%2e9,'DTSTART:'+stamp(d,S.time),'DURATION:PT15M','SUMMARY:'+it('🌹 '+ws.map(w=>`${w.rd}(${w.en}) ${w.ko}`).join(', ')),
   'DESCRIPTION:'+it(ws.map(w=>`${w.rd} (${w.en}) ${w.ko}\n${w.sr}\n${w.s}\n${w.sk}`).join('\n\n')+(APP_URL?'\n\n앱 열기: '+APP_URL:'')),...(APP_URL?['URL:'+APP_URL]:[]),
@@ -574,31 +591,34 @@ async function getIcs(){const data=ics(),f='todays-english.ics';
 let rang=null,shown=today();
 function tick(){const d=new Date(),t=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'),k=today()+t;
  if(shown!==today()){shown=today();home()}
- if(t===S.time&&rang!==k){rang=k;if(!$('learn').classList.contains('on')&&!$('ring').open){const ws=setAt(0).map(i=>W[i]);$('ringw').textContent='오늘의 단어: '+ws.map(w=>`${w.rd}(${w.ko})`).join(', ');$('ring').showModal();speak(ws[0].en,.5)}}}
+ if(t===S.time&&rang!==k){rang=k;if(!$('learn').classList.contains('on')&&!$('ring').open){const ws=setAt(0).map(i=>W[i]);$('ringw').textContent='오늘의 단어: '+ws.map(w=>`${w.rd}(${w.ko})`).join(', ');$('ring').showModal();speak(ws[0].en,pace())}}}
 setInterval(tick,5000);
 
 /* ---------- 연결 ---------- */
-$('slow').innerHTML=I.spk+'천천히 듣기';$('norm').innerHTML=I.spk+'보통 빠르기';$('follow').innerHTML='따라 하기 (3번)';$('sslow').innerHTML=I.spk+'문장 듣기';labels();
+$('slow').innerHTML=I.spk+'천천히 듣기';$('norm').innerHTML=I.spk+'듣기';$('follow').innerHTML='따라 하기 (3번)';$('sslow').innerHTML=I.spk+'문장 듣기';labels();
 const cw=()=>W[L.ids[L.i]],on=(i,f)=>$(i).addEventListener('click',f);
-on('slow',()=>play(cw().en,.45));on('norm',()=>play(cw().en,.85));on('sslow',()=>play(cw().s,.55));on('follow',follow);on('rec',record);on('check',()=>check('w'));on('scheck',()=>check('s'));
-on('next',next);on('prev',()=>{L.i--;card();play(cw().en,.5)});on('quit',()=>{if(L.one)return show('words');S.cur=null;save();home();show('home')});
-on('start',()=>begin());on('again',()=>begin(L.off));on('more',()=>begin(L.off+L.ids.length));on('tohome',()=>{home();show('home')});
+on('slow',()=>play(cw().en,.6));on('norm',()=>play(cw().en,.85));on('sslow',()=>play(cw().s,pace()));on('follow',follow);on('rec',record);on('check',()=>check('w'));on('scheck',()=>check('s'));
+on('next',next);on('prev',()=>{L.i--;card();auto()});on('quit',()=>{if(L.one){list();return show('words')}leave();home();show('home')});
+on('start',()=>begin());on('again',()=>begin(L.ids));on('more',()=>begin());on('tohome',()=>{home();show('home')});
 on('count',e=>{const b=e.target.closest('[data-c]');if(b){const c=+b.dataset.c;setCount(c);$('count').children[c-1].focus()}});
-on('topic',e=>{const k=e.target.dataset.k;if(k){setTopic(k);$('topic').children[CATS.indexOf(k)].focus()}});on('fil',e=>{const k=e.target.dataset.k;if(k){fil=k;list();$('fd').open=false;$('fd').firstChild.focus()}});
-on('nav',e=>{const v=e.target.closest('button')?.dataset.v;if(!v)return;if(v==='home')home();if(v==='words')list();if(v==='alarm')alarm();show(v)});
-on('list',e=>{const b=e.target.closest('[data-i]');if(b){L={ids:[+b.dataset.i],i:0,off:0,one:true};show('learn');card();play(cw().en,.5)}});
+on('topic',e=>{const k=e.target.dataset.k;if(k){setTopic(k);$('topic').children[CATS.indexOf(k)].focus()}});on('fil',e=>{const k=e.target.dataset.k;if(k){fil=k;look=mix(look);list();$('fd').open=false;$('fd').firstChild.focus()}});
+on('nav',e=>{const v=e.target.closest('button')?.dataset.v;if(!v)return;if(S.cur)leave();if(v==='home')home();if(v==='words'){look=mix(look);list()}if(v==='alarm')alarm();show(v)});
+on('list',e=>{const b=e.target.closest('[data-i]');if(b){L={ids:[...shownList],i:shownList.indexOf(+b.dataset.i),one:true};show('learn');card();auto()}});
 $('q').addEventListener('input',list);
 const setTime=t=>{if(!t)return;S.time=t;save();alarm()};
 $('time').addEventListener('change',e=>setTime(e.target.value));on('presets',e=>setTime(e.target.dataset.t));
 on('ics',getIcs);on('voices',async e=>{const b=e.target.closest('[data-m]');if(!b)return;hush();const my=job;mode=b.dataset.m;try{localStorage.setItem('todays-english-voice',mode)}catch{}voiceUI();
- $('testmsg').textContent='소리를 준비하고 있어요.';const ok=await (mode==='device'?viaDevice:window.claude?viaClaude:viaFile)('rose',.5,my);if(my!==job)return;
+ $('testmsg').textContent='소리를 준비하고 있어요.';const ok=await (mode==='device'?viaDevice:window.claude?viaClaude:viaFile)('rose',pace(),my);if(my!==job)return;
  $('testmsg').textContent=ok?'‘로우즈’ 하고 들렸나요? 안 들렸으면 음량을 올리거나 다른 목소리를 눌러 보세요.':'이 목소리는 여기서 쓸 수 없어요. 다른 목소리를 눌러 주세요.'});
+const paceUI=()=>$('pace').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.p==='slow')===slowly));paceUI();
+on('pace',e=>{const v=e.target.dataset.p;if(v){slowly=v==='slow';try{localStorage.setItem('todays-english-pace',v)}catch{}paceUI();speak('rose',(hush(),pace()))}});
 on('theme',e=>{const h=e.target.dataset.h;if(h){try{localStorage.setItem('todays-english-theme',h)}catch{}theme(h)}});
 theme(document.documentElement.classList.contains('dark')?'dark':'light');
 on('ringgo',()=>{$('ring').close();begin()});on('ringno',()=>{hush();$('ring').close()});
 home();alarm();
 if(!window.claude&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 // 마이크 허용 뒤 화면이 새로 열려도 하던 단어로 돌아옵니다.
-if(S.cur&&S.cur.d===today()&&S.cur.i<S.count&&Date.now()-S.at<6e5)begin(S.cur.off,S.cur.i,true);else show('home');
+{const c=S.cur,ok=c&&Array.isArray(c.ids)&&c.ids.length&&c.i<c.ids.length&&c.ids.every(e=>IDX.has(e));
+if(ok&&c.d===today()&&Date.now()-S.at<6e5){const f=c.fresh;begin(c.ids.map(e=>IDX.get(e)),c.i,true);L.fresh=f;S.cur.fresh=f;save()}else{if(ok)leave();else S.cur=null;home();show('home')}}
 }
 </script></body></html>
