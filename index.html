@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>오늘의 영어</title>
+<meta name="claude:search" content="A large-print English vocabulary app for Korean-speaking seniors who are complete beginners. Pick 1 to 10 words a day, hear each word and a short sentence read slowly, repeat along, record your voice and get pronunciation feedback. Rose-pink picture cards, a word book of more than 260 everyday words in 17 topics such as numbers, weather, food, family, home and animals, and a daily phone calendar reminder. 영어단어장, 왕초보 영어, flashcards.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#fbc4d0">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&text=%F0%9F%A9%B7%F0%9F%9B%9E%F0%9F%AB%98%F0%9F%AA%A8%F0%9F%AA%9E%F0%9F%AA%9F%F0%9F%AA%B4&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#1e0d13);--ink:light-dark(#2a0f18,#fdeef1);--soft:light-dark(#6b4350,#dcb4bf);
+--petal:light-dark(#fbc4d0,#5a1a2e);--rose:light-dark(#b0103a,#ff8fa9);--onrose:light-dark(#fff,#2a0610);
+--leaf:light-dark(#17603a,#7fd3a0);--onleaf:light-dark(#fff,#062012);--line:light-dark(#d9a5b2,#7d4656);--card:light-dark(#fff,#30141e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 21px/1.5 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;display:flex;flex-direction:column}
+main{flex:1;overflow-y:auto}
+section{display:none;min-height:100%}section.on{display:block}
+.in{max-width:820px;margin:auto;padding:24px max(16px,4vw)}
+h1{font-size:clamp(34px,8vw,48px);line-height:1.1;margin:0;font-weight:800}
+h2{font-size:28px;line-height:1.25;margin:0 0 12px;font-weight:800}
+p{margin:0 0 12px}
+.en{font-family:Andika,"Comic Sans MS",Verdana,sans-serif}
+button,.btn{font:inherit;font-weight:700;min-height:60px;padding:10px 20px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-align:center;line-height:1.3;overflow-wrap:normal;word-break:keep-all}
+button:focus-visible,.btn:focus-visible,input:focus-visible,summary:focus-visible{outline:4px solid var(--leaf);outline-offset:3px}
+button:disabled{opacity:.45;cursor:default}
+.go{background:var(--rose);border-color:var(--rose);color:var(--onrose)}
+.say{background:var(--leaf);border-color:var(--leaf);color:var(--onleaf)}
+.wide{width:100%;font-size:clamp(20px,6vw,24px);padding-inline:10px;min-height:72px}
+svg{width:28px;height:28px;flex:none;fill:currentColor}
+.petal{background:var(--petal)}
+nav{display:flex;border-top:2px solid var(--line);background:var(--bg);padding-bottom:env(safe-area-inset-bottom,0)}
+nav button{flex:1 1 0;min-width:max-content;white-space:nowrap;border:0;border-radius:0;background:none;font-size:clamp(17px,5vw,20px);padding:8px 6px;min-height:64px}
+nav [aria-current]{background:var(--rose);color:var(--onrose)}
+#home .petal .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+#home .petal p{margin:10px 0 0}
+#home .pic{font-size:clamp(96px,26vw,190px);line-height:1.1}
+#count{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;margin-bottom:20px}
+#count button{padding:0;font-size:26px}
+#count [aria-pressed=true]{background:var(--leaf);color:var(--onleaf);border-color:var(--leaf)}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}.cats button{white-space:nowrap;min-height:52px;padding:6px 16px}
+.cats [aria-pressed=true]{background:var(--leaf);color:var(--onleaf);border-color:var(--leaf)}
+.row [aria-pressed=true]{background:var(--leaf);color:var(--onleaf);border-color:var(--leaf)}[hidden]{display:none!important}
+#preview{display:flex;flex-wrap:wrap;gap:14px 26px;list-style:none;padding:0;margin:22px 0 0;font-size:25px;font-weight:700}#preview b{display:block;font-size:29px;line-height:1.25;color:var(--rose)}
+@media(max-width:560px){#count{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.top button{white-space:nowrap;flex:none;min-height:48px;padding:4px 16px;background:none;border-color:var(--ink)}
+.pic,.e{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Noto Sans KR",sans-serif}
+#bar{height:12px;border-radius:6px;background:var(--bg);margin-top:12px;overflow:hidden}#bar i{display:block;height:100%;background:var(--rose)}
+#card{text-align:center;padding-top:16px;padding-bottom:16px}
+#card .pic{font-size:clamp(88px,25vw,140px);line-height:1.2}
+#read{font-size:clamp(42px,12vw,68px);font-weight:800;line-height:1.2;color:var(--rose)}
+#word,#mean{font-size:clamp(34px,9.6vw,52px);font-weight:700;line-height:1.35}
+.num{font-weight:800;color:var(--leaf)}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:12px}
+.sent{border-block:2px solid var(--line);padding:18px 0;margin:22px 0;text-align:center}
+#senread{color:var(--rose);font-weight:800;font-size:clamp(29px,8vw,40px);line-height:1.35}
+#sen,#senmean{font-size:clamp(26px,7.2vw,35px);line-height:1.4;font-weight:700}
+.sent p{margin:4px 0}.sent .row{margin:14px 0 0}
+#msg{border-radius:16px;padding:16px 18px;margin:0 0 14px;background:var(--petal);font-size:25px}
+#msg:empty{display:none}#msg b{font-size:29px;display:block}#msg p{margin:6px 0 0}
+#msg .ok{color:var(--leaf);text-decoration:underline;text-underline-offset:6px}#msg .no{color:var(--rose)}
+#msg .big{font-size:36px;font-weight:800;line-height:1.3;color:var(--rose)}#msg .en{font-size:30px;font-weight:700}
+#time3{height:14px;border-radius:7px;background:var(--bg);overflow:hidden;margin-top:10px}#time3 i{display:block;height:100%;background:var(--leaf);transform-origin:left;animation:run linear both}
+@keyframes run{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@media(prefers-reduced-motion:reduce){#time3 i{animation-timing-function:steps(4)}}
+summary{min-height:56px;display:flex;gap:6px;align-items:center;font-weight:700;color:var(--leaf);cursor:pointer;margin-top:8px}
+.row button,.three button{flex:1 1 calc(50% - 6px);min-width:max-content;white-space:nowrap;padding:8px 6px;gap:6px;font-size:clamp(19px,5.6vw,23px)}.three button{flex-basis:0}.row svg{width:24px;height:24px}
+.tip{font-size:25px;line-height:1.5}
+#list{list-style:none;padding:0;margin:0}
+#list li{border-bottom:1px solid var(--line)}
+#list button{width:100%;border:0;border-radius:0;background:none;display:grid;grid-template-columns:56px minmax(0,1fr) auto;text-align:left;padding:10px 4px}
+.e.t{font-size:26px!important}#list .e{font-size:40px;line-height:1}#list b{font-size:29px;line-height:1.25;display:block;color:var(--rose)}#list small{font-size:25px;line-height:1.35;font-weight:700;display:block}
+#list em{font-style:normal;color:var(--leaf);font-size:20px;white-space:nowrap}
+input{font:inherit;font-size:22px;min-height:60px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:8px 16px;width:100%}
+#time{font-size:34px;font-weight:800;margin-bottom:12px}
+label{display:block;font-weight:700;margin-bottom:6px}
+.three{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.gap{margin-bottom:28px}.note{color:var(--soft);font-size:21px}
+dialog{border:0;border-radius:24px;background:var(--petal);color:var(--ink);padding:28px 22px;width:min(92vw,460px);text-align:center}
+dialog::backdrop{background:#2a0f18bb}dialog .pic{font-size:100px;line-height:1.2}dialog button{width:100%;margin-top:12px}
+#fin{text-align:center}#fin .pic{font-size:clamp(100px,30vw,170px);line-height:1.2}#fin button{margin-top:12px}
+</style></head><body>
+<main id="main">
+<section id="home" class="on">
+ <div class="petal"><div class="in"><div><h1>오늘의 영어</h1><p id="today"></p><p id="streak"></p></div><div class="pic" id="hpic" aria-hidden="true">🌹</div></div></div>
+ <div class="in"><h2>하루에 몇 단어 할까요?</h2><div id="count" role="group" aria-label="하루 단어 개수"></div>
+ <button class="go wide" id="start"></button><ul id="preview" aria-label="오늘의 단어"></ul>
+ <h2 style="margin-top:32px">어떤 단어를 배울까요?</h2><div class="cats" id="topic" role="group" aria-label="단어 주제"></div></div>
+</section>
+<section id="learn">
+ <div class="petal"><div class="in" style="padding-bottom:0"><div class="top"><button id="quit">그만하기</button><span id="step"></span></div><div id="bar"><i></i></div></div>
+ <div class="in" id="card"><div class="pic" id="pic" aria-hidden="true"></div><div id="read"></div><div class="en" id="word" lang="en"></div><div id="mean"></div></div></div>
+ <div class="in">
+  <div class="row"><button class="go" id="slow"></button><button id="norm"></button></div>
+  <button class="say wide" id="follow" style="margin-bottom:12px"></button>
+  <div id="msg" role="status" aria-live="polite"></div>
+  <div class="row"><button id="rec"></button><button id="check"></button></div>
+  <p class="tip" id="tip"></p>
+  <div class="sent"><p id="senread"></p><div class="en" id="sen" lang="en"></div><p id="senmean"></p>
+   <div class="row"><button class="go" id="sslow"></button><button id="scheck"></button></div></div>
+  <div class="row"><button id="prev">이전 단어</button><button class="go" id="next">다음 단어</button></div>
+ </div>
+</section>
+<section id="done"><div class="petal"><div class="in" id="fin"><div class="pic" aria-hidden="true">💐</div><h1>참 잘하셨어요!</h1><p id="finmsg" style="margin-top:12px"></p></div></div>
+ <div class="in"><button class="go wide" id="again">처음부터 한 번 더</button><button class="wide" id="more" style="margin-top:12px">다음 단어 미리 배우기</button><button class="wide" id="tohome" style="margin-top:12px">처음 화면으로</button></div></section>
+<section id="words"><div class="in"><h2>단어장</h2><label for="q">단어 찾기</label><input id="q" type="search" placeholder="장미 또는 rose" autocomplete="off"><details id="fd"><summary>주제: <span id="fn">전체</span> (눌러서 바꾸기)</summary><div class="cats" id="fil" role="group" aria-label="주제별로 보기"></div></details><p class="note" id="cnt" style="margin-top:10px"></p><ul id="list"></ul></div></section>
+<section id="alarm"><div class="in"><h2>매일 몇 시에 알려 드릴까요?</h2>
+ <label for="time">알림 시간</label><input type="time" id="time"><div class="three" id="presets"></div>
+ <h2>휴대폰으로 단어 메시지 받기</h2>
+ <p>앞으로 30일 동안, 정한 시간이 되면 <b>그날의 단어</b>가 휴대폰 달력 알림으로 뜹니다.</p>
+ <button class="go wide" id="ics">30일 단어 알림 파일 받기</button><p class="note" id="icsmsg" style="margin-top:10px" role="status">받은 파일을 열고 ‘추가’를 누르세요. 시간, 단어 개수, 주제를 바꾸면 다시 받으세요.</p>
+ <p class="gap"><a class="btn wide" id="gcal" target="_blank" rel="noopener">구글 달력에 매일 알림 넣기</a></p>
+ <h2>소리가 잘 나는지 확인</h2><div class="row" id="voices"><button data-m="claude">목소리 1 들어 보기</button><button data-m="device">목소리 2 들어 보기</button></div><p class="note" id="testmsg" role="status" style="margin-top:10px">둘 다 눌러 보고, 잘 들리는 쪽을 마지막에 누르세요. 그 목소리로 계속 읽어 드려요.</p>
+</div></section>
+</main>
+<nav id="nav"><button data-v="home">오늘의 영어</button><button data-v="words">단어장</button><button data-v="alarm">알림</button></nav>
+<dialog id="ring"><div class="pic" aria-hidden="true">🌹</div><h2>영어 공부할 시간이에요</h2><p id="ringw"></p><button class="go" id="ringgo">시작하기</button><button id="ringno">나중에 하기</button></dialog>
+<script>
+{
+// 달력 알림에 들어가는 주소: 일반 웹에 올리면 그 주소가 자동으로 들어갑니다.
+const APP_URL=location.href.split('#')[0];
+// 영어|읽기|뜻|그림|문장|문장 읽기|문장 뜻|발음 도움말|주제
+const W=`rose|로우즈|장미|🌹|This is a rose.|디스 이즈 어 로우즈|이것은 장미예요.|r|식물
+house|하우스|집|🏠|This is my house.|디스 이즈 마이 하우스|여기는 우리 집이에요.|s|집안 물건
+apple|애플|사과|🍎|An apple a day is good.|언 애플 어 데이 이즈 굿|하루 사과 한 개는 좋아요.|a|농작물
+dog|도그|개|🐶|My dog follows me.|마이 도그 팔로우즈 미|우리 개가 나를 따라와요.|end|동물
+sun|썬|해|☀️|The sun rises early.|더 썬 라이지즈 얼리|해가 일찍 떠요.|n|자연환경
+hand|핸드|손|✋|Wash your hands.|워시 유어 핸즈|손을 씻으세요.|end|몸과 건강
+car|카|자동차|🚗|He washed his car.|히 워시트 히즈 카|그는 차를 씻었어요.|r2|자동차와 길
+bread|브레드|빵|🍞|Fresh bread smells good.|프레쉬 브레드 스멜즈 굿|갓 구운 빵은 냄새가 좋아요.|end|음식
+one|원|하나, 1|1|One coffee, please.|원 커피 플리즈|커피 한 잔 주세요.|w|숫자
+mother|머더|어머니|👩|I miss my mother.|아이 미스 마이 머더|어머니가 그리워요.|th2|가족과 사람
+hat|햇|모자|👒|Take off your hat.|테이크 오프 유어 햇|모자를 벗으세요.|end|옷과 물건
+weather|웨더|날씨|🌤️|How is the weather?|하우 이즈 더 웨더|날씨가 어때요?|th2|날씨와 계절
+home|호움|우리 집|🏡|Let's go home.|레츠 고우 호움|집에 가요.|o|장소
+Monday|먼데이|월요일|월|See you on Monday.|씨 유 온 먼데이|월요일에 봐요.|m|시간과 요일
+hello|헬로우|안녕하세요|👋|Hello, nice to meet you.|헬로우 나이스 투 미트 유|안녕하세요, 반가워요.|l|인사와 기분
+music|뮤직|음악|🎵|Turn up the music!|턴 업 더 뮤직|음악 소리 키워 주세요!|m|취미와 놀이
+door|도어|문|🚪|Open the door.|오우픈 더 도어|문을 여세요.|r2|집안 물건
+red|레드|빨강|🔴|Stop at the red light.|스탑 앳 더 레드 라이트|빨간불에 멈추세요.|r|색깔
+rice|라이스|밥|🍚|Rice grows in water.|라이스 그로우즈 인 워터|벼는 물에서 자라요.|r|농작물
+cat|캣|고양이|🐱|The cat sleeps all day.|더 캣 슬립스 올 데이|고양이는 하루 종일 자요.|end|동물
+foot|풋|발|🦶|My foot hurts.|마이 풋 허츠|발이 아파요.|f|몸과 건강
+milk|밀크|우유|🥛|Do you want some milk?|두 유 원트 썸 밀크|우유 드릴까요?|end|음식
+moon|문|달|🌙|Look at the full moon.|룩 앳 더 풀 문|보름달을 보세요.|n|자연환경
+bus|버스|버스|🚌|The bus is late again.|더 버스 이즈 레이트 어겐|버스가 또 늦네요.|b|자동차와 길
+two|투|둘, 2|2|I have two hands.|아이 해브 투 핸즈|나는 손이 두 개예요.|long2|숫자
+window|윈도우|창문|🪟|Close the window.|클로우즈 더 윈도우|창문을 닫으세요.|w|집안 물건
+father|파더|아버지|👨|He is my father.|히 이즈 마이 파더|그분은 내 아버지예요.|f|가족과 사람
+shoe|슈|신발|👞|I lost one shoe.|아이 로스트 원 슈|신발 한 짝을 잃어버렸어요.|sh|옷과 물건
+school|스쿨|학교|🏫|The school is near here.|더 스쿨 이즈 니어 히어|학교가 이 근처예요.|lend|장소
+spring|스프링|봄|🌸|Spring is here.|스프링 이즈 히어|봄이 왔어요.|ng|날씨와 계절
+tree|트리|나무|🌳|Birds live in the tree.|버즈 리브 인 더 트리|새들이 나무에 살아요.|long|식물
+Tuesday|투즈데이|화요일|화|I exercise on Tuesday.|아이 엑서싸이즈 온 투즈데이|화요일에 운동해요.|z0|시간과 요일
+goodbye|굿바이|안녕히 가세요|🙋|Goodbye, take care.|굿바이 테이크 케어|안녕히 가세요, 몸조심하세요.|open|인사와 기분
+song|쏭|노래|🎤|Sing me a song.|씽 미 어 쏭|노래 한 곡 불러 주세요.|ng|취미와 놀이
+corn|콘|옥수수|🌽|We boiled some corn.|위 보일드 썸 콘|옥수수를 삶았어요.|n|농작물
+bird|버드|새|🐦|The bird can fly.|더 버드 캔 플라이|새는 날 수 있어요.|b|동물
+bed|베드|침대|🛏️|Go to bed early.|고우 투 베드 얼리|일찍 주무세요.|b|집안 물건
+leg|레그|다리(몸)|🦵|Stretch your leg.|스트레치 유어 레그|다리를 쭉 펴세요.|l|몸과 건강
+tea|티|차|🍵|Let's have some tea.|레츠 해브 썸 티|차 한잔해요.|long|음식
+star|스타|별|⭐|Make a wish on a star.|메이크 어 위시 온 어 스타|별을 보고 소원을 비세요.|r2|자연환경
+truck|트럭|트럭|🚚|The truck carries apples.|더 트럭 캐리즈 애플즈|트럭이 사과를 실어 날라요.|end|자동차와 길
+orange|오린지|주황|🟠|I painted it orange.|아이 페인티드 잇 오린지|주황색으로 칠했어요.|r|색깔
+three|쓰리|셋, 3|3|We need three eggs.|위 니드 쓰리 에그즈|달걀 세 개가 필요해요.|th|숫자
+son|썬|아들|👦|My son called me.|마이 썬 콜드 미|아들이 전화했어요.|s1|가족과 사람
+shirt|셔트|셔츠|👕|That shirt suits you.|댓 셔트 쑤츠 유|그 셔츠가 잘 어울려요.|sh|옷과 물건
+store|스토어|가게|🏪|Is the store open?|이즈 더 스토어 오우픈|가게 열었어요?|r2|장소
+summer|써머|여름|🏖️|We swim in summer.|위 스윔 인 써머|여름에는 수영을 해요.|m2|날씨와 계절
+potato|퍼테이토우|감자|🥔|I dig a potato.|아이 디그 어 퍼테이토우|감자를 캐요.|pot|농작물
+chair|체어|의자|🪑|Sit on the chair.|씻 온 더 체어|의자에 앉으세요.|r2|집안 물건
+flower|플라워|꽃|🌼|This flower smells nice.|디스 플라워 스멜즈 나이스|이 꽃은 향기가 좋아요.|f|식물
+cow|카우|소|🐄|The cow gives us milk.|더 카우 기브즈 어스 밀크|소는 우유를 줘요.|open|동물
+Wednesday|웬즈데이|수요일|수|Is it Wednesday today?|이즈 잇 웬즈데이 터데이|오늘이 수요일이에요?|w|시간과 요일
+thanks|쌩스|고마워요|🙏|Thanks for your help.|쌩스 포 유어 헬프|도와줘서 고마워요.|th|인사와 기분
+dance|댄스|춤|💃|Shall we dance?|쉘 위 댄스|춤출까요?|s|취미와 놀이
+arm|암|팔|💪|Raise your arm.|레이즈 유어 암|팔을 들어 보세요.|r2|몸과 건강
+coffee|커피|커피|☕|Coffee keeps me awake.|커피 킵스 미 어웨이크|커피를 마시면 잠이 안 와요.|f|음식
+rain|레인|비|🌧️|I hear the rain.|아이 히어 더 레인|빗소리가 들려요.|r|자연환경
+taxi|택시|택시|🚕|Let's take a taxi.|레츠 테이크 어 택시|택시 타요.|a|자동차와 길
+lamp|램프|등|💡|Turn on the lamp.|턴 온 더 램프|등을 켜세요.|l|집안 물건
+four|포|넷, 4|4|A dog has four legs.|어 도그 해즈 포 레그즈|개는 다리가 네 개예요.|f|숫자
+carrot|캐럿|당근|🥕|Rabbits love a carrot.|래비츠 러브 어 캐럿|토끼는 당근을 좋아해요.|end|농작물
+daughter|도터|딸|👧|My daughter visits often.|마이 도터 비지츠 오픈|딸이 자주 와요.|r2|가족과 사람
+pants|팬츠|바지|👖|These pants are too long.|디즈 팬츠 아 투 롱|이 바지는 너무 길어요.|p|옷과 물건
+market|마켓|시장|🛒|She sells fish at the market.|쉬 쎌즈 피쉬 앳 더 마켓|그녀는 시장에서 생선을 팔아요.|m|장소
+pig|피그|돼지|🐷|The pig rolls in the mud.|더 피그 로울즈 인 더 머드|돼지가 진흙에서 뒹굴어요.|p|동물
+autumn|어텀|가을|🍂|Leaves fall in autumn.|리브즈 폴 인 어텀|가을에는 잎이 떨어져요.|m2|날씨와 계절
+yellow|옐로우|노랑|🟡|Yellow makes me happy.|옐로우 메이크스 미 해피|노란색을 보면 행복해요.|l|색깔
+leaf|리프|잎|🍃|A leaf fell down.|어 리프 펠 다운|잎이 하나 떨어졌어요.|l|식물
+eye|아이|눈(얼굴)|👁️|Close your eyes.|클로우즈 유어 아이즈|눈을 감으세요.|open|몸과 건강
+juice|주스|주스|🧃|Orange juice, please.|오린지 주스 플리즈|오렌지 주스 주세요.|s|음식
+clock|클락|시계|🕰️|Look at the clock.|룩 앳 더 클락|시계를 보세요.|l|집안 물건
+Thursday|써즈데이|목요일|목|The market opens Thursday.|더 마켓 오우픈즈 써즈데이|장은 목요일에 열려요.|th|시간과 요일
+sorry|쏘리|미안해요|🙇|Sorry, I'm late.|쏘리 아임 레이트|늦어서 미안해요.|r|인사와 기분
+movie|무비|영화|🎬|That movie made me cry.|댓 무비 메이드 미 크라이|그 영화를 보고 울었어요.|v|취미와 놀이
+snow|스노우|내리는 눈|❄️|Children love snow.|칠드런 러브 스노우|아이들은 눈을 좋아해요.|o|자연환경
+bike|바이크|자전거|🚲|I ride a bike.|아이 라이드 어 바이크|나는 자전거를 타요.|end|자동차와 길
+onion|어니언|양파|🧅|This onion makes me cry.|디스 어니언 메이크스 미 크라이|양파 때문에 눈물이 나요.|n|농작물
+five|파이브|다섯, 5|5|Give me five minutes.|기브 미 파이브 미니츠|5분만 주세요.|v|숫자
+husband|허즈번드|남편|🤵|My husband cooks well.|마이 허즈번드 쿡스 웰|남편은 요리를 잘해요.|end|가족과 사람
+horse|호스|말|🐴|She rides a horse.|쉬 라이즈 어 호스|그녀는 말을 타요.|r2|동물
+dress|드레스|원피스|👗|She wore a red dress.|쉬 워 어 레드 드레스|그녀는 빨간 원피스를 입었어요.|s|옷과 물건
+bank|뱅크|은행|🏦|The bank closes at four.|더 뱅크 클로우지즈 앳 포|은행은 네 시에 닫아요.|b|장소
+phone|포운|전화기|📱|Your phone is ringing.|유어 포운 이즈 링잉|전화가 울려요.|f|집안 물건
+winter|윈터|겨울|⛄|Winter is coming.|윈터 이즈 커밍|겨울이 오고 있어요.|w|날씨와 계절
+ear|이어|귀|👂|My ear is ringing.|마이 이어 이즈 링잉|귀가 울려요.|r2|몸과 건강
+egg|에그|달걀|🥚|Boil an egg.|보일 언 에그|달걀을 삶으세요.|end|음식
+garlic|갈릭|마늘|🧄|Koreans eat a lot of garlic.|코리언즈 이트 어 랏 오브 갈릭|한국 사람은 마늘을 많이 먹어요.|l|농작물
+grass|그래스|풀|🌱|Cows eat grass.|카우즈 이트 그래스|소는 풀을 먹어요.|r|식물
+sea|씨|바다|🌊|We went to the sea.|위 웬트 투 더 씨|우리는 바다에 갔어요.|long|자연환경
+train|트레인|기차|🚆|The train leaves at noon.|더 트레인 리브즈 앳 눈|기차는 정오에 떠나요.|n|자동차와 길
+key|키|열쇠|🔑|Where is my key?|웨어 이즈 마이 키|내 열쇠가 어디 있지요?|long|집안 물건
+Friday|프라이데이|금요일|금|Thank God it's Friday!|쌩크 갓 잇츠 프라이데이|드디어 금요일이에요!|f|시간과 요일
+please|플리즈|부탁해요|🤲|Sit down, please.|씻 다운 플리즈|앉아 주세요.|z|인사와 기분
+picture|픽처|사진, 그림|🖼️|Take a picture of us.|테이크 어 픽처 오브 어스|우리 사진 찍어 주세요.|p|취미와 놀이
+rabbit|래빗|토끼|🐰|The rabbit has long ears.|더 래빗 해즈 롱 이어즈|토끼는 귀가 길어요.|r|동물
+green|그린|초록|🟢|Green is easy on the eyes.|그린 이즈 이지 온 디 아이즈|초록색은 눈이 편해요.|long|색깔
+six|씩스|여섯, 6|6|I get up at six.|아이 겟 업 앳 씩스|나는 여섯 시에 일어나요.|s|숫자
+wife|와이프|아내|👰|She is my wife.|쉬 이즈 마이 와이프|그녀는 내 아내예요.|f|가족과 사람
+coat|코우트|외투|🧥|Wear your coat.|웨어 유어 코우트|외투를 입으세요.|o|옷과 물건
+church|처치|교회|⛪|They met at church.|데이 멧 앳 처치|그들은 교회에서 만났어요.|end|장소
+nose|노우즈|코|👃|He has a runny nose.|히 해즈 어 러니 노우즈|그는 콧물이 나요.|z|몸과 건강
+soup|쑤프|국|🍜|The soup needs salt.|더 쑤프 니즈 쏠트|국에 소금이 필요해요.|end|음식
+cup|컵|컵|🥤|A cup of tea, please.|어 컵 오브 티 플리즈|차 한 잔 주세요.|end|집안 물건
+pepper|페퍼|고추|🌶️|The pepper is hot.|더 페퍼 이즈 핫|고추가 매워요.|p|농작물
+hot|핫|더운, 뜨거운|🥵|It is hot today.|잇 이즈 핫 터데이|오늘은 더워요.|end|날씨와 계절
+cloud|클라우드|구름|☁️|That cloud looks like a dog.|댓 클라우드 룩스 라이크 어 도그|저 구름은 개처럼 생겼어요.|l|자연환경
+tractor|트랙터|트랙터|🚜|The tractor is slow.|더 트랙터 이즈 슬로우|트랙터는 느려요.|r2|자동차와 길
+hen|헨|암탉|🐔|The hen has an egg.|더 헨 해즈 언 에그|암탉에게 알이 있어요.|n|동물
+seed|씨드|씨앗|🌰|I plant a seed.|아이 플랜트 어 씨드|나는 씨앗을 심어요.|long|식물
+Saturday|쌔터데이|토요일|토|We play cards on Saturday.|위 플레이 카즈 온 쌔터데이|토요일에 카드놀이를 해요.|s1|시간과 요일
+happy|해피|행복한|😊|I'm so happy!|아임 쏘우 해피|정말 행복해요!|a1|인사와 기분
+camera|캐머러|사진기|📷|Look at the camera.|룩 앳 더 캐머러|사진기를 보세요.|a1|취미와 놀이
+seven|쎄븐|일곱, 7|7|Seven is my lucky number.|쎄븐 이즈 마이 럭키 넘버|7은 내 행운의 숫자예요.|v|숫자
+spoon|스푼|숟가락|🥄|Eat it with a spoon.|이트 잇 위드 어 스푼|숟가락으로 드세요.|n|집안 물건
+grandmother|그랜드머더|할머니|👵|Grandmother tells stories.|그랜드머더 텔즈 스토리즈|할머니가 이야기를 해 주세요.|th2|가족과 사람
+sock|싹|양말|🧦|There is a hole in my sock.|데어 이즈 어 호울 인 마이 싹|양말에 구멍이 났어요.|s1|옷과 물건
+park|파크|공원|🏞️|Let's walk in the park.|레츠 워크 인 더 파크|공원에서 걸어요.|p|장소
+mouth|마우쓰|입|👄|Open your mouth.|오우픈 유어 마우쓰|입을 벌리세요.|th|몸과 건강
+salt|쏠트|소금|🧂|Pass me the salt.|패스 미 더 쏠트|소금 좀 건네주세요.|s1|음식
+tomato|터메이토우|토마토|🍅|I picked a ripe tomato.|아이 픽트 어 라입 터메이토우|잘 익은 토마토를 땄어요.|tom|농작물
+blue|블루|파랑|🔵|She has blue shoes.|쉬 해즈 블루 슈즈|그녀는 파란 신발이 있어요.|b|색깔
+cold|코울드|추운, 차가운|🥶|Are you cold?|아 유 코울드|추우세요?|o|날씨와 계절
+wind|윈드|바람|🌬️|The wind took my hat.|더 윈드 툭 마이 햇|바람에 모자가 날아갔어요.|w|자연환경
+wheel|윌|바퀴|🛞|One wheel is flat.|원 윌 이즈 플랫|바퀴 하나가 바람이 빠졌어요.|lend|자동차와 길
+duck|덕|오리|🦆|The duck swims well.|더 덕 스윔즈 웰|오리는 수영을 잘해요.|end|동물
+knife|나이프|칼|🔪|Pass me the knife.|패스 미 더 나이프|칼 좀 건네주세요.|kn|집안 물건
+tulip|튤립|튤립|🌷|Tulip season is April.|튤립 씨즌 이즈 에이프럴|튤립 철은 4월이에요.|p|식물
+bean|빈|콩|🫘|Plant one bean here.|플랜트 원 빈 히어|여기에 콩 하나를 심으세요.|b|농작물
+eight|에잇|여덟, 8|8|Dinner is at eight.|디너 이즈 앳 에잇|저녁은 여덟 시예요.|end|숫자
+tooth|투쓰|이, 치아|🦷|I lost a tooth.|아이 로스트 어 투쓰|이가 빠졌어요.|th|몸과 건강
+sugar|슈거|설탕|🍬|No sugar for me.|노우 슈거 포 미|저는 설탕 빼 주세요.|r2|음식
+grandfather|그랜드파더|할아버지|👴|Grandfather likes fishing.|그랜드파더 라이크스 피싱|할아버지는 낚시를 좋아해요.|f|가족과 사람
+glove|글러브|장갑|🧤|Whose glove is this?|후즈 글러브 이즈 디스|이거 누구 장갑이에요?|v|옷과 물건
+Sunday|썬데이|일요일|일|I rest on Sunday.|아이 레스트 온 썬데이|일요일에는 쉬어요.|s1|시간과 요일
+restaurant|레스토란트|식당|🍴|This restaurant is famous.|디스 레스토란트 이즈 페이머스|이 식당은 유명해요.|r|장소
+sad|쌔드|슬픈|😢|Don't be sad.|도운트 비 쌔드|슬퍼하지 마세요.|end|인사와 기분
+game|게임|놀이, 게임|🎲|Who won the game?|후 원 더 게임|누가 게임을 이겼어요?|m2|취미와 놀이
+bowl|보울|그릇|🥣|Fill the bowl with rice.|필 더 보울 위드 라이스|그릇에 밥을 담으세요.|lend|집안 물건
+fish|피쉬|물고기|🐟|The fish can swim.|더 피쉬 캔 스윔|물고기는 헤엄쳐요.|f|동물
+river|리버|강|🏞️|The river runs to the sea.|더 리버 런즈 투 더 씨|강은 바다로 흘러가요.|r|자연환경
+seat|씻|좌석|💺|This is my seat.|디스 이즈 마이 씻|여기는 내 자리예요.|end|자동차와 길
+warm|웜|따뜻한|🧣|Stay warm!|스테이 웜|따뜻하게 지내세요!|w|날씨와 계절
+pumpkin|펌프킨|호박|🎃|Mom made pumpkin soup.|맘 메이드 펌프킨 쑤프|엄마가 호박죽을 만들었어요.|p|농작물
+pot|팟|냄비|🍲|The pot is boiling over.|더 팟 이즈 보일링 오우버|냄비가 끓어 넘쳐요.|p|집안 물건
+purple|퍼플|보라|🟣|Do you like purple?|두 유 라이크 퍼플|보라색 좋아해요?|p|색깔
+face|페이스|얼굴|🙂|Wash your face.|워시 유어 페이스|얼굴을 씻으세요.|f|몸과 건강
+honey|허니|꿀|🍯|Honey is good for you.|허니 이즈 굿 포 유|꿀은 몸에 좋아요.|n0|음식
+nine|나인|아홉, 9|9|The shop opens at nine.|더 샵 오우픈즈 앳 나인|가게는 아홉 시에 열어요.|n|숫자
+baby|베이비|아기|👶|The baby is sleeping.|더 베이비 이즈 슬리핑|아기가 자고 있어요.|b|가족과 사람
+ring|링|반지|💍|He gave me a ring.|히 게이브 미 어 링|그가 반지를 줬어요.|r|옷과 물건
+hotel|호우텔|호텔|🏨|We stayed at a hotel.|위 스테이드 앳 어 호우텔|우리는 호텔에 묵었어요.|lend|장소
+sunflower|썬플라워|해바라기|🌻|A sunflower follows the sun.|어 썬플라워 팔로우즈 더 썬|해바라기는 해를 따라가요.|f|식물
+goat|고우트|염소|🐐|The goat eats grass.|더 고우트 이츠 그래스|염소가 풀을 먹어요.|o|동물
+morning|모닝|아침|🌅|Good morning!|굿 모닝|좋은 아침이에요!|ng|시간과 요일
+angry|앵그리|화난|😠|Why are you angry?|와이 아 유 앵그리|왜 화가 났어요?|a1|인사와 기분
+walk|워크|산책|🚶|I go for a walk every day.|아이 고우 포 어 워크 에브리 데이|매일 산책을 가요.|w|취미와 놀이
+mountain|마운튼|산|⛰️|We climbed the mountain.|위 클라임드 더 마운튼|우리는 산에 올랐어요.|m|자연환경
+light|라이트|신호등, 불빛|🚦|Wait for the green light.|웨이트 포 더 그린 라이트|초록불을 기다리세요.|l|자동차와 길
+soap|쏘웁|비누|🧼|Use soap and water.|유즈 쏘웁 앤 워터|비누와 물을 쓰세요.|o|집안 물건
+cabbage|캐비지|양배추|🥬|Kimchi is made from cabbage.|김치 이즈 메이드 프럼 캐비지|김치는 배추로 만들어요.|b|농작물
+sunny|써니|맑은|🌞|What a sunny day!|왓 어 써니 데이|정말 맑은 날이네요!|s1|날씨와 계절
+hair|헤어|머리카락|💇|She cut her hair.|쉬 컷 허 헤어|그녀는 머리를 잘랐어요.|r2|몸과 건강
+meat|미트|고기|🥩|We grill meat outside.|위 그릴 미트 아웃사이드|밖에서 고기를 구워요.|m|음식
+ten|텐|열, 10|10|Count to ten.|카운트 투 텐|열까지 세어 보세요.|n|숫자
+brother|브라더|형제|👬|Do you have a brother?|두 유 해브 어 브라더|형제가 있어요?|th2|가족과 사람
+sheep|쉽|양|🐑|He counts sheep at night.|히 카운츠 쉽 앳 나이트|그는 밤에 양을 세요.|sh|동물
+glasses|글래씨즈|안경|👓|I can't find my glasses.|아이 캔트 파인드 마이 글래씨즈|안경을 못 찾겠어요.|l|옷과 물건
+toilet|토일럿|화장실|🚻|Where is the toilet?|웨어 이즈 더 토일럿|화장실이 어디예요?|l|장소
+mirror|미러|거울|🪞|Look in the mirror.|룩 인 더 미러|거울을 보세요.|m|집안 물건
+pine|파인|소나무|🌲|The pine is tall.|더 파인 이즈 톨|소나무가 키가 커요.|p|식물
+stone|스토운|돌|🪨|He sat on a stone.|히 쌧 온 어 스토운|그는 돌 위에 앉았어요.|o|자연환경
+gas|개스|휘발유|⛽|The car needs gas.|더 카 니즈 개스|차에 기름이 필요해요.|s|자동차와 길
+cucumber|큐컴버|오이|🥒|A cucumber is cool and fresh.|어 큐컴버 이즈 쿨 앤 프레쉬|오이는 시원하고 아삭해요.|r2|농작물
+black|블랙|검정|⚫|He drinks black coffee.|히 드링크스 블랙 커피|그는 블랙커피를 마셔요.|end|색깔
+evening|이브닝|저녁|🌇|Good evening, everyone.|굿 이브닝 에브리원|여러분, 안녕하세요.|v|시간과 요일
+tired|타이어드|피곤한|🥱|I'm a little tired.|아임 어 리틀 타이어드|조금 피곤해요.|end|인사와 기분
+swim|스윔|수영하다|🏊|Can you swim?|캔 유 스윔|수영할 줄 아세요?|m2|취미와 놀이
+heart|하트|심장, 마음|❤️|Thank you with all my heart.|쌩큐 위드 올 마이 하트|진심으로 고마워요.|r2|몸과 건강
+noodles|누들즈|국수|🍝|These noodles are spicy.|디즈 누들즈 아 스파이시|이 국수는 매워요.|z|음식
+cloudy|클라우디|흐린|🌥️|It looks cloudy.|잇 룩스 클라우디|날이 흐려 보여요.|l|날씨와 계절
+broom|브룸|빗자루|🧹|Sweep with this broom.|스윕 위드 디스 브룸|이 빗자루로 쓰세요.|b|집안 물건
+bear|베어|곰|🐻|The bear sleeps in winter.|더 베어 슬립스 인 윈터|곰은 겨울에 자요.|b|동물
+eleven|일레븐|열하나, 11|11|Lunch is at eleven.|런치 이즈 앳 일레븐|점심은 열한 시예요.|v|숫자
+sister|씨스터|자매|👭|My sister lives in Busan.|마이 씨스터 리브즈 인 부산|내 자매는 부산에 살아요.|s1|가족과 사람
+watch|와치|손목시계|⌚|My watch stopped.|마이 와치 스탑트|손목시계가 멈췄어요.|w|옷과 물건
+station|스테이션|역|🚉|Get off at the next station.|겟 오프 앳 더 넥스트 스테이션|다음 역에서 내리세요.|sh|장소
+eggplant|에그플랜트|가지|🍆|I cook an eggplant.|아이 쿡 언 에그플랜트|가지를 요리해요.|end|농작물
+fire|파이어|불|🔥|Keep away from the fire.|킵 어웨이 프럼 더 파이어|불에서 떨어지세요.|f|자연환경
+road|로우드|길|🛣️|Cross the road carefully.|크로스 더 로우드 케어풀리|길을 조심해서 건너세요.|r|자동차와 길
+scissors|씨저즈|가위|✂️|Cut it with scissors.|컷 잇 위드 씨저즈|가위로 자르세요.|z|집안 물건
+bamboo|뱀부|대나무|🎋|Pandas eat bamboo.|팬더즈 이트 뱀부|판다는 대나무를 먹어요.|b|식물
+finger|핑거|손가락|👆|I hurt my finger.|아이 허트 마이 핑거|손가락을 다쳤어요.|f|몸과 건강
+night|나이트|밤|🌃|Good night. Sleep well.|굿 나이트 슬립 웰|잘 자요. 푹 주무세요.|end|시간과 요일
+cake|케이크|케이크|🍰|Cut the cake!|컷 더 케이크|케이크를 자르세요!|end|음식
+hungry|헝그리|배고픈|😋|Are you hungry?|아 유 헝그리|배고프세요?|r|인사와 기분
+travel|트래블|여행|🧳|I want to travel more.|아이 원트 투 트래블 모어|여행을 더 하고 싶어요.|v|취미와 놀이
+tiger|타이거|호랑이|🐯|A tiger lives in the zoo.|어 타이거 리브즈 인 더 주|호랑이가 동물원에 살아요.|r2|동물
+windy|윈디|바람 부는|🎐|It is windy outside.|잇 이즈 윈디 아웃사이드|밖에 바람이 불어요.|w|날씨와 계절
+white|와이트|하양|⚪|My hair turned white.|마이 헤어 턴드 와이트|머리가 하얗게 셌어요.|w|색깔
+grape|그레이프|포도|🍇|This grape has no seeds.|디스 그레이프 해즈 노우 씨즈|이 포도는 씨가 없어요.|end|농작물
+twelve|트웰브|열둘, 12|12|A year has twelve months.|어 이어 해즈 트웰브 먼쓰|일 년은 열두 달이에요.|v|숫자
+basket|배스킷|바구니|🧺|The basket is full.|더 배스킷 이즈 풀|바구니가 가득 찼어요.|b|집안 물건
+family|패밀리|가족|👨‍👩‍👧|Family comes first.|패밀리 컴즈 퍼스트|가족이 먼저예요.|f|가족과 사람
+wallet|월릿|지갑|👛|Don't forget your wallet.|도운트 포겟 유어 월릿|지갑 잊지 마세요.|w|옷과 물건
+airport|에어포트|공항|🛫|Take me to the airport.|테이크 미 투 디 에어포트|공항으로 가 주세요.|p|장소
+ice|아이스|얼음|🧊|Be careful on the ice.|비 케어풀 온 디 아이스|얼음 위에서 조심하세요.|s|자연환경
+bridge|브리지|건너는 다리|🌉|We crossed the bridge.|위 크로스트 더 브리지|우리는 다리를 건넜어요.|b|자동차와 길
+medicine|메디쓴|약|💊|Take your medicine.|테이크 유어 메디쓴|약을 드세요.|m|몸과 건강
+cheese|치즈|치즈|🧀|Smile and say cheese!|스마일 앤 세이 치즈|웃으며 치즈 하세요!|z|음식
+frog|프로그|개구리|🐸|The frog jumps high.|더 프로그 점프스 하이|개구리가 높이 뛰어요.|f|동물
+cactus|캑터스|선인장|🌵|Don't touch the cactus.|도운트 터치 더 캑터스|선인장을 만지지 마세요.|s|식물
+book|북|책|📖|I read a book every night.|아이 리드 어 북 에브리 나이트|나는 매일 밤 책을 읽어요.|b|집안 물건
+today|터데이|오늘|📆|What day is it today?|왓 데이 이즈 잇 터데이|오늘이 무슨 요일이에요?|open|시간과 요일
+pear|페어|배(과일)|🍐|Would you like a pear?|우드 유 라이크 어 페어|배 드실래요?|p|농작물
+love|러브|사랑|💕|I love you.|아이 러브 유|사랑해요.|v|인사와 기분
+television|텔레비전|텔레비전|📺|Turn off the television.|턴 오프 더 텔레비전|텔레비전을 꺼 주세요.|v|취미와 놀이
+storm|스톰|폭풍|⛈️|A storm is coming.|어 스톰 이즈 커밍|폭풍이 오고 있어요.|m2|날씨와 계절
+twenty|트웬티|스물, 20|20|It costs twenty dollars.|잇 코스츠 트웬티 달러즈|20달러예요.|w|숫자
+friend|프렌드|친구|🤝|You are my friend.|유 아 마이 프렌드|당신은 내 친구예요.|f|가족과 사람
+money|머니|돈|💵|Save your money.|세이브 유어 머니|돈을 아끼세요.|m|옷과 물건
+library|라이브러리|도서관|📚|Be quiet in the library.|비 콰이엇 인 더 라이브러리|도서관에서는 조용히 하세요.|l|장소
+water|워터|물|💧|Drink more water.|드링크 모어 워터|물을 더 드세요.|w|자연환경
+map|맵|지도|🗺️|We are lost. Check the map.|위 아 로스트 첵 더 맵|길을 잃었어요. 지도를 봐요.|m|자동차와 길
+bag|백|가방|👜|My bag is heavy.|마이 백 이즈 헤비|내 가방은 무거워요.|b|집안 물건
+doctor|닥터|의사|🩺|Please call a doctor.|플리즈 콜 어 닥터|의사를 불러 주세요.|r2|몸과 건강
+breakfast|브렉퍼스트|아침밥|🍳|Breakfast is ready.|브렉퍼스트 이즈 레디|아침 준비됐어요.|f|음식
+bee|비|벌|🐝|A bee makes honey.|어 비 메이크스 허니|벌은 꿀을 만들어요.|long|동물
+brown|브라운|갈색|🟤|Brown bread is healthy.|브라운 브레드 이즈 헬씨|갈색 빵은 건강에 좋아요.|b|색깔
+peach|피치|복숭아|🍑|The peach is soft.|더 피치 이즈 소프트|복숭아가 말랑해요.|p|농작물
+clover|클로우버|토끼풀|🍀|I found a clover.|아이 파운드 어 클로우버|토끼풀을 찾았어요.|v|식물
+tomorrow|터마로우|내일|⏭️|Call me tomorrow.|콜 미 터마로우|내일 전화하세요.|r|시간과 요일
+smile|스마일|미소|😄|You have a nice smile.|유 해브 어 나이스 스마일|미소가 참 좋으세요.|lend|인사와 기분
+box|박스|상자|📦|Open the box.|오우픈 더 박스|상자를 여세요.|b|집안 물건
+newspaper|뉴스페이퍼|신문|📰|He reads the newspaper daily.|히 리즈 더 뉴스페이퍼 데일리|그는 매일 신문을 읽어요.|p|취미와 놀이
+fog|포그|안개|🌫️|Drive slowly in fog.|드라이브 슬로울리 인 포그|안개 속에서는 천천히 운전하세요.|f|날씨와 계절
+hundred|헌드레드|백, 100|100|Live to one hundred!|리브 투 원 헌드레드|백 살까지 사세요!|end|숫자
+teacher|티처|선생님|👩‍🏫|Our teacher is funny.|아워 티처 이즈 퍼니|우리 선생님은 재미있어요.|r2|가족과 사람
+gift|기프트|선물|🎁|This gift is for you.|디스 기프트 이즈 포 유|이 선물은 당신 거예요.|f|옷과 물건
+beach|비치|바닷가|🏖️|I walk on the beach.|아이 워크 온 더 비치|바닷가를 걸어요.|b|자연환경
+kitchen|키친|부엌|🧑‍🍳|Dad is in the kitchen.|대드 이즈 인 더 키친|아빠는 부엌에 있어요.|n|장소
+ambulance|앰뷸런스|구급차|🚑|Call an ambulance.|콜 언 앰뷸런스|구급차를 불러 주세요.|a|자동차와 길
+nurse|너스|간호사|💉|The nurse is kind.|더 너스 이즈 카인드|간호사가 친절해요.|s|몸과 건강
+lunch|런치|점심밥|🍱|What's for lunch?|왓츠 포 런치|점심 뭐예요?|l|음식
+ant|앤트|개미|🐜|An ant works all day.|언 앤트 웍스 올 데이|개미는 하루 종일 일해요.|a|동물
+strawberry|스트로베리|딸기|🍓|I made strawberry jam.|아이 메이드 스트로베리 잼|딸기잼을 만들었어요.|r|농작물
+umbrella|엄브렐러|우산|☂️|Take an umbrella with you.|테이크 언 엄브렐러 위드 유|우산을 가져가세요.|l|집안 물건
+mushroom|머쉬룸|버섯|🍄|We found a wild mushroom.|위 파운드 어 와일드 머쉬룸|야생 버섯을 찾았어요.|m|식물
+pink|핑크|분홍|🩷|You look nice in pink.|유 룩 나이스 인 핑크|분홍색이 잘 어울려요.|p|색깔
+thunder|썬더|천둥|🌩️|Did you hear thunder?|디드 유 히어 썬더|천둥소리 들었어요?|th|날씨와 계절
+thousand|싸우전드|천, 1000|1000|A thousand thanks!|어 싸우전드 쌩스|천 번 만 번 고마워요!|th|숫자
+birthday|버쓰데이|생일|🎂|Happy birthday to you!|해피 버쓰데이 투 유|생일 축하해요!|th|시간과 요일
+rainbow|레인보우|무지개|🌈|Come and see the rainbow!|컴 앤 씨 더 레인보우|와서 무지개 보세요!|r|자연환경
+engine|엔진|엔진|⚙️|Start the engine.|스타트 디 엔진|시동을 거세요.|n|자동차와 길
+farmer|파머|농부|👨‍🌾|The farmer works hard.|더 파머 웍스 하드|농부는 열심히 일해요.|f|가족과 사람
+help|헬프|도움|🆘|Can you help me?|캔 유 헬프 미|도와주실래요?|end|인사와 기분
+mouse|마우스|쥐|🐭|The cat caught a mouse.|더 캣 코트 어 마우스|고양이가 쥐를 잡았어요.|m|동물
+letter|레터|편지|✉️|I wrote you a letter.|아이 로우트 유 어 레터|당신에게 편지를 썼어요.|l|취미와 놀이
+ball|볼|공|⚽|Throw the ball.|쓰로우 더 볼|공을 던지세요.|lend|옷과 물건
+melon|멜런|멜론|🍈|Let's share this melon.|레츠 셰어 디스 멜런|이 멜론 나눠 먹어요.|l|농작물
+hospital|하스피털|병원|🏥|Where is the hospital?|웨어 이즈 더 하스피털|병원이 어디예요?|lend|몸과 건강
+garden|가든|정원, 텃밭|🪴|We work in the garden.|위 워크 인 더 가든|텃밭에서 일해요.|n|장소
+dinner|디너|저녁밥|🍽️|Thank you for dinner.|쌩큐 포 디너|저녁 잘 먹었어요.|r2|음식
+pen|펜|펜|🖊️|Can I borrow a pen?|캔 아이 바로우 어 펜|펜 좀 빌려도 될까요?|p|집안 물건`.split('\n').map(l=>{const [en,rd,ko,pic,s,sr,sk,t,c]=l.split('|');return{en,rd,ko,pic,s,sr,sk,t,c}});
+const T={r:'첫소리 r: 입술을 ‘우’ 모양으로 모으고, 혀끝이 입천장에 닿지 않게 소리 내세요.',
+r2:'끝소리 r: 혀끝을 살짝 뒤로 말되, 입천장에 닿지 않게 하세요.',
+l:'l 소리: 혀끝을 윗니 뒤에 꼭 붙였다가 떼면서 소리 내세요.',lend:'끝소리 l: 혀끝을 윗니 뒤에 붙인 채로 끝내세요.',
+f:'f 소리: 윗니를 아랫입술에 살짝 대고 바람을 내보내세요. ‘ㅍ’처럼 입술을 다물지 않아요.',
+v:'v 소리: 윗니를 아랫입술에 대고 목을 울리세요. ‘ㅂ’처럼 입술을 다물지 않아요.',
+th:'th 소리: 혀끝을 윗니와 아랫니 사이에 살짝 내밀고 바람을 내보내세요.',th2:'th 소리: 혀끝을 이 사이에 살짝 대고 목을 울리세요.',
+sh:'sh 소리: 입술을 동그랗게 내밀고, 조용히 하라는 ‘쉬’처럼 소리 내세요.',s:'끝소리 s: ‘스’라고 끊어 말하지 말고 바람만 가볍게 내보내세요.',
+z:'끝소리 z: 벌이 ‘즈즈’ 하듯 목을 울리며 짧게 끝내세요.',end:'끝소리는 짧게: 뒤에 ‘으’나 ‘이’를 붙이지 말고 가볍게 끝내세요.',
+n:'끝소리 n: 혀끝을 윗니 뒤 잇몸에 붙인 채 ‘은’ 하고 끝내세요.',long:'소리를 길게: ‘이—’ 하고 입을 옆으로 벌려 길게 끌어 주세요.',
+o:'‘오’가 아니라 ‘오우’: 입을 벌렸다가 동그랗게 모으세요.',open:'입을 크게 벌렸다가 천천히 모으며 한 번에 이어서 말하세요.',a:'첫소리 a: 입을 옆으로 크게 벌려 ‘애’ 하세요.',
+p:'첫소리 p: 입술을 다물었다가 바람을 ‘프’ 터뜨리며 소리 내세요.',b:'첫소리 b: 입술을 꼭 다물었다가 목을 울리며 소리 내세요.',
+w:'w 소리: 입술을 동그랗게 모았다가 펴면서 소리 내세요.',m:'첫소리 m: 입술을 꼭 다물고 콧소리로 시작하세요.',
+kn:'맨 앞 k는 소리 내지 않아요. ‘나이프’라고 하고, f는 윗니를 아랫입술에 대세요.',ban:'가운데를 힘주어 ‘버-내-너’라고 말하세요.',long2:'소리를 길게: 입술을 동그랗게 내밀고 ‘우—’ 하고 끌어 주세요.',ng:'끝소리 ng: ‘응’ 하고 코로 울리며 끝내세요. ‘그’를 붙이지 않아요.',m2:'끝소리 m: 입술을 꼭 다문 채 ‘음’ 하고 끝내세요.',s1:'첫소리 s: 이를 살짝 다물고 바람을 세게 내보내 ‘ㅆ’처럼 시작하세요.',a1:'a 소리: 입을 옆으로 크게 벌려 ‘애’ 하세요.',n0:'가운데 n: 혀끝을 윗니 뒤 잇몸에 붙였다 떼며 ‘니’ 하세요.',z0:'가운데 z: 벌이 ‘즈즈’ 하듯 목을 울리며 소리 내세요.',pot:'가운데를 힘주어 ‘퍼-테이-토우’라고 말하세요.',tom:'가운데를 힘주어 ‘터-메이-토우’라고 말하세요.'};
+const HOMO={one:'won',two:'to,too',four:'for,fore',eight:'ate',son:'sun',meat:'meet',red:'read',blue:'blew',nurse:'nurses',hair:'hare',foot:'feet',hand:'hands',ear:'ears',tooth:'teeth',goodbye:'bye',television:'tv',weather:'whether',rose:'rows,roes',sun:'son',flower:'flour',sea:'see,c',tea:'t,tee',bee:'b,be',pear:'pair,pare',bear:'bare',eye:'i,aye',nose:'knows',bread:'bred',horse:'hoarse',road:'rode,rowed',rain:'reign,rein',ring:'wring',plane:'plain',leaf:'leafs',heart:'hart',key:'quay',egg:'eggs',store:'stores',sock:'sox',ball:'bawl',mother:'mothers',shoe:'shoes,shoo',phone:'phones',rice:'rise',wheel:"we'll,will",wind:'wins',light:'lite',seat:'seats',bean:'been,beans',hen:'hens',ant:'aunt',pot:'pots',bowl:'bowls',beach:'beech',seed:'seeds',car:'cars'};
+const I={spk:'<svg viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9zm13-1.500v9a5 5 0 0 0 0-9zM16 3v2.200a7 7 0 0 1 0 13.600V21a9 9 0 0 0 0-18z"/></svg>',mic:'<svg viewBox="0 0 24 24"><path d="M12 15a4 4 0 0 0 4-4V6a4 4 0 0 0-8 0v5a4 4 0 0 0 4 4zm7-4h-2a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.900V22h2v-4.100A7 7 0 0 0 19 11z"/></svg>',stop:'<svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>',chk:'<svg viewBox="0 0 24 24"><path d="M9 19 2.500 12.500l2.300-2.300L9 14.400 19.200 4.200l2.300 2.300z"/></svg>'};
+const CATS=['골고루',...new Set(W.map(w=>w.c))],pool=c=>W.map((w,i)=>i).filter(i=>c==='골고루'||W[i].c===c);
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const day=s=>{const[y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)/864e5};
+const plus=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return d};
+const today=()=>iso(new Date());
+
+/* ---------- 저장 ---------- */
+const KEY='todays-english-v1';
+let S={at:0,count:3,topic:'골고루',time:'09:00',anchor:{d:today(),pos:0},done:{},days:[],cur:null},cloud=null,saving=false,dirty=false;
+const good=o=>o&&typeof o==='object'&&o.count>=1&&o.count<=10&&/^\d\d:\d\d$/.test(o.time)&&o.anchor&&/^\d{4}-\d\d-\d\d$/.test(o.anchor.d)&&o.anchor.pos>=0&&(!o.topic||CATS.includes(o.topic))&&Array.isArray(o.days);
+try{const o=JSON.parse(localStorage.getItem(KEY));if(good(o))S={...S,...o}}catch{}
+async function push(){if(!cloud)return;if(saving){dirty=true;return}saving=true;try{await cloud.set(JSON.parse(JSON.stringify(S)))}catch{}saving=false;if(dirty){dirty=false;push()}}
+function save(){S.at=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}push()}
+(async()=>{try{if(!window.claude?.use)return;const[db,u]=await Promise.all([claude.use('db'),claude.use('user')]);const id=await u?.id();if(!db||!id)return;
+ const ref=db.doc('data/users/'+id+'/state'),sn=await ref.get();if(sn.metadata?.fromCache)return;
+ const r=sn.exists?JSON.parse(JSON.stringify(sn.data())):null;
+ if(good(r)){const done={...r.done,...S.done},days=[...new Set([...r.days,...S.days])].sort();const cur=S.cur;if(r.at>S.at)S={...S,...r,cur};S.done=done;S.days=days;try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}home();alarm()}
+ cloud=ref;if(S.at)push()}catch{}})();
+
+/* ---------- 오늘의 단어: 날짜마다 개수만큼 앞으로 ---------- */
+const posAt=n=>{const k=Math.max(0,day(iso(plus(n)))-day(S.anchor.d));return(S.anchor.pos+k*S.count)%pool(S.topic).length};
+const setAt=(n,off=0)=>Array.from({length:S.count},(_,i)=>{const p=pool(S.topic);return p[(posAt(n)+off+i)%p.length]});
+function setCount(c){S.anchor={d:today(),pos:posAt(0)};S.count=c;save();home()}
+
+function setTopic(t){S.topic=t;S.anchor={d:today(),pos:0};save();home()}
+
+/* ---------- 소리 ---------- */
+let tts=null,job=0,audio=null,synthDead=!('speechSynthesis'in window),mode='';
+try{mode=localStorage.getItem('todays-english-voice')||''}catch{}
+const ttsReady=window.claude?.use?window.claude.use('tts').then(t=>{tts=t;voiceUI()},()=>{}):Promise.resolve();
+const voice=()=>{const v=speechSynthesis.getVoices().filter(v=>/^en[-_]?/i.test(v.lang)),us=v.filter(x=>/US/i.test(x.lang));return us.find(x=>x.localService&&/Samantha|Natural|Ava|Aria|Jenny/i.test(x.name))||us.find(x=>x.localService)||us.find(x=>/Samantha|Google US|Natural|Ava|Aria|Jenny/i.test(x.name))||us[0]||v[0]};
+if(!synthDead)speechSynthesis.getVoices();
+function bySynth(text,rate){return new Promise(res=>{let on=false,end=false;const fin=x=>{if(end)return;end=true;clearTimeout(a);clearTimeout(b);res(x)};
+ const u=new SpeechSynthesisUtterance(text),v=voice();if(v)u.voice=v;u.lang=v?.lang||'en-US';u.rate=rate;u.onstart=()=>on=true;u.onend=()=>fin(on);u.onerror=()=>fin(false);
+ const a=setTimeout(()=>{if(!on){speechSynthesis.cancel();fin(false)}},2500),b=setTimeout(()=>fin(on),4000+text.length*400);
+ window._u=u;if(speechSynthesis.paused)speechSynthesis.resume();speechSynthesis.speak(u)})}
+let ttsOn=false;
+function hush(){job++;try{if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel();cut=Date.now()}}catch{}if(ttsOn){ttsOn=false;try{tts.stop()}catch{}}if(audio){audio.pause();audio=null}}
+let cut=0;
+async function viaDevice(text,rate,my){if(synthDead)return false;const vs=speechSynthesis.getVoices();if(vs.length&&!voice())return false;
+ if(Date.now()-cut<150){await wait(150);if(my!==job)return true}
+ return await bySynth(text,rate)}
+async function viaClaude(text,rate,my){if(!tts)await Promise.race([ttsReady,wait(4000)]);if(my!==job)return true;if(!tts)return false;
+ ttsOn=true;try{await tts.speak(text,{rate:Math.max(.7,rate),language:'en'});return true}catch(e){return e?.code==='viewer_stopped'}finally{if(my===job)ttsOn=false}}
+// Claude 안에서는 Claude 목소리를 먼저, 안 되면 기기 목소리를 씁니다. 알림 화면에서 바꿀 수 있습니다.
+async function speak(text,rate){const my=job,order=mode==='device'||!window.claude?.use||(!tts&&mode!=='claude'&&!synthDead)?[viaDevice,viaClaude]:[viaClaude,viaDevice];
+ for(const f of order){if(await f(text,rate,my))return true;if(my!==job)return true}return false}
+const NOSOUND='<b>소리가 나오지 않아요</b><p>음량을 올리고, 아래 ‘알림’ 화면 맨 밑에서 다른 목소리를 골라 보세요.</p>';
+async function play(text,rate){stopMic();hush();msg('');const my=job;if(!await speak(text,rate)&&my===job)msg(NOSOUND)}
+
+/* ---------- 화면 ---------- */
+let L=null; // {ids,i,d,off,one}
+const msg=h=>{$('msg').innerHTML=h};
+function show(v){if(v!=='learn'){hush();stopMic()}document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===v));
+ document.querySelectorAll('nav button').forEach(b=>b.dataset.v===v||(b.dataset.v==='home'&&(v==='learn'||v==='done'))?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));$('main').scrollTop=0}
+function streak(){const h=new Set(S.days);let n=0,k=h.has(today())?0:-1;while(h.has(iso(plus(k)))){n++;k--}return n}
+const cats=x=>CATS.map(c=>`<button data-k="${c}" aria-pressed="${c===x}">${c}</button>`).join('');
+let fil='골고루';
+function home(){const d=new Date(),ids=setAt(0);$('today').textContent=d.toLocaleDateString('ko-KR',{month:'long',day:'numeric',weekday:'long'});
+ const s=streak();$('streak').textContent=S.days.includes(today())?`오늘 공부를 마쳤어요. ${s}일째 이어 가는 중!`:s?`${s}일째 이어 가는 중이에요.`:'천천히, 한 단어씩 해 봐요.';
+ $('hpic').textContent=W[ids[0]].pic;
+ $('count').innerHTML=Array.from({length:10},(_,i)=>`<button aria-pressed="${i+1===S.count}" aria-label="${i+1}단어" data-c="${i+1}">${i+1}</button>`).join('');
+ $('topic').innerHTML=cats(S.topic);
+ $('start').textContent=`${S.count}단어 시작하기`;
+ $('preview').innerHTML=ids.map(i=>`<li><b>${W[i].rd}</b><span class="en">${W[i].en}</span> ${W[i].ko}</li>`).join('')}
+function begin(off=0,i=0,quiet=false){L={ids:setAt(0,off),i,off};show('learn');card();if(!quiet)play(W[L.ids[L.i]].en,.5)}
+function card(){const w=W[L.ids[L.i]],n=L.ids.length;hush();stopMic();msg('');
+ $('step').textContent=L.one?'단어장':`${n}개 중 ${L.i+1}번째`;$('bar').firstChild.style.width=(L.i+1)/n*100+'%';
+ $('pic').textContent=w.pic;$('pic').classList.toggle('num',/^[\d가-힣]/.test(w.pic));$('word').textContent=w.en;$('read').textContent=w.rd;$('mean').textContent=w.ko;$('tip').textContent=T[w.t];
+ $('sen').textContent=w.s;$('senread').textContent=w.sr;$('senmean').textContent=w.sk;
+ $('prev').disabled=!L.i;$('prev').hidden=!!L.one;$('next').textContent=L.one?'단어장으로':L.i<n-1?'다음 단어':'오늘 공부 마치기';
+ S.cur=L.one?null:{d:today(),off:L.off,i:L.i};save();$('main').scrollTop=0}
+function next(){if(L.one)return show('words');S.done[W[L.ids[L.i]].en]=1;
+ if(L.i<L.ids.length-1){L.i++;card();play(W[L.ids[L.i]].en,.5);return}
+ if(!S.days.includes(today()))S.days.push(today());S.cur=null;if(L.off){S.anchor={d:today(),pos:(posAt(0)+L.off)%pool(S.topic).length};L.off=0}save();home();
+ $('finmsg').textContent=`${L.ids.length}단어를 마쳤어요: ${L.ids.map(i=>W[i].rd).join(', ')}`;show('done')}
+function list(){const q=$('q').value.trim().toLowerCase(),r=pool(fil).filter(i=>!q||W[i].en.toLowerCase().includes(q)||W[i].ko.includes(q)||W[i].rd.includes(q));
+ $('fn').textContent=fil==='골고루'?'전체':fil;$('fil').innerHTML=cats(fil).replace('>골고루<','>전체<');
+ $('cnt').textContent=q?(r.length?`${r.length}개 찾았어요.`:'찾는 단어가 없어요. 다른 말로 찾아보세요.'):`모두 ${r.length}단어, 배운 단어 ${r.filter(i=>S.done[W[i].en]).length}개`;
+ $('list').innerHTML=r.map(i=>`<li><button data-i="${i}"><span class="e ${/^[\d가-힣]/.test(W[i].pic)?'num t':''}" aria-hidden="true">${W[i].pic}</span><span><b>${W[i].rd}</b><small><span class="en">${W[i].en}</span> ${W[i].ko}</small></span><em>${S.done[W[i].en]?'배웠어요':''}</em></button></li>`).join('')}
+
+/* ---------- 따라 하기 ---------- */
+async function follow(){stopMic();hush();const my=job,w=W[L.ids[L.i]].en;
+ for(const[k,r]of[[1,.4],[2,.5],[3,.8]]){msg(`<b>잘 들어 보세요 (${k}/3)</b>`);if(!await speak(w,r)){if(my===job)msg(NOSOUND);return}if(my!==job)return;
+  msg(`<b>따라 해 보세요</b><p class="big">${esc(W[L.ids[L.i]].rd)}</p><div id="time3"><i style="animation-duration:3.5s"></i></div>`);await wait(3500);if(my!==job)return}
+ msg('<b>잘하셨어요!</b><p>이제 내 목소리를 녹음해 보세요.</p>')}
+
+/* ---------- 녹음과 발음 확인 ---------- */
+let mr=null,sr=null,micJob=0;
+const NOMIC='<b>마이크를 쓸 수 없어요</b><p>마이크를 ‘허용’으로 눌러 주세요. Claude 앱에서는 마이크가 안 될 수 있으니, 크롬이나 사파리에서 열어 주세요.</p>';
+function labels(){$('rec').innerHTML=mr?I.stop+'녹음 끝내기':I.mic+'녹음하기';$('check').innerHTML=(sr==='w'||sr?.k==='w'?I.stop+'듣는 중':I.chk+'발음 확인');$('scheck').innerHTML=(sr?.k==='s'?I.stop+'듣는 중':I.chk+'문장 확인')}
+function stopMic(){micJob++;if(mr){const m=mr;mr=null;m.drop=true;try{m.stop()}catch{}m.stream.getTracks().forEach(t=>t.stop())}if(sr){const r=sr.r;sr=null;try{r.abort()}catch{}}labels()}
+async function record(){if(mr){mr.stop();return}
+ stopMic();hush();const my=micJob,w=W[L.ids[L.i]];let st;msg('<b>마이크를 준비하고 있어요</b>');
+ try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){if(my===micJob)msg(e?.name==='NotFoundError'?'<b>마이크를 찾지 못했어요</b><p>마이크가 연결되어 있는지 확인해 주세요.</p>':NOMIC);return}
+ if(my!==micJob){st.getTracks().forEach(t=>t.stop());return}
+ let m;try{m=new MediaRecorder(st)}catch{st.getTracks().forEach(t=>t.stop());msg(NOMIC);return}
+ mr=m;const ch=[];m.ondataavailable=e=>e.data.size&&ch.push(e.data);
+ m.onstop=async()=>{st.getTracks().forEach(t=>t.stop());clearTimeout(tm);if(m.drop)return;mr=null;labels();
+  const url=URL.createObjectURL(new Blob(ch,{type:m.mimeType})),j=job;
+  msg('<b>선생님 소리와 내 소리를 비교해 보세요</b><p id="who">먼저 선생님 소리예요.</p><div class="row" style="margin:12px 0 0"><button id="mine">내 소리 듣기</button><button id="both">둘 다 듣기</button></div>');
+  const me=()=>new Promise(r=>{audio=new Audio(url);audio.onended=r;audio.onerror=r;audio.onpause=r;audio.play().catch(r)});
+  const who=t=>{if($('who'))$('who').textContent=t};
+  const both=async()=>{const j=job;who('먼저 선생님 소리예요.');await speak(w.en,.6);if(j!==job)return;await wait(300);who('이번에는 내 소리예요.');await me();if(j===job)who('비슷했나요? 다시 녹음해도 좋아요.')};
+  $('mine').onclick=()=>{hush();who('내 소리예요.');me()};$('both').onclick=()=>{hush();both()};
+  if(j===job)both()};
+ const tm=setTimeout(()=>mr===m&&m.stop(),8000);m.start();labels();
+ msg(`<b class="no">녹음 중이에요</b><p>‘${esc(w.rd)}’ 하고 말한 뒤 <b>녹음 끝내기</b>를 누르세요.</p><div id="time3"><i style="animation-duration:8s"></i></div>`)}
+const NUM={0:'zero',1:'one',2:'two',3:'three',4:'four',5:'five',6:'six',7:'seven',8:'eight',9:'nine',10:'ten',11:'eleven',12:'twelve',20:'twenty',100:'one hundred',1000:'one thousand'};
+const norm=s=>s.toLowerCase().replace(/’/g,"'").replace(/:00\b|[$,]/g,'').replace(/\d+/g,n=>' '+(NUM[+n]||'')+' ').replace(/[^a-z' ]/g,' ').split(/\s+/).filter(Boolean);
+const same=(a,b)=>(a=a.toLowerCase())===b||(HOMO[a]||'').split(',').includes(b);
+function lev(a,b){let p=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]}
+function why(w,h){const f=(x,y)=>w.en.includes(x)&&!h.includes(x)&&h.includes(y);
+ return f('r','l')?T.r:f('l','r')?T.l:(f('f','p')||f('ph','p'))?T.f:f('v','b')?T.v:(f('th','s')||f('th','d')||f('th','t'))?(w.t==='th2'?T.th2:T.th):f('sh','s')?T.sh:h.length>w.en.length+1?T.end:T[w.t]}
+function judgeWord(w,alts){const at=alts.findIndex(a=>norm(a).some(x=>same(w.en,x)));
+ if(at===0)return`<b class="ok">아주 좋아요!</b><p>‘<span class="en">${w.en}</span>’로 또렷하게 들렸어요.</p>`;
+ const h=norm(alts[0]||'').join(' ');
+ if(at>0)return`<b class="ok">거의 다 됐어요!</b><p>조금만 더 또렷하게 해 봐요.</p><p>${T[w.t]}</p>`;
+ const near=Math.min(...norm(h).map(x=>lev(w.en.toLowerCase(),x)/Math.max(x.length,w.en.length)),1)<=.5;
+ return`<b>${near?'비슷해요. 한 번 더 해 볼까요?':'괜찮아요. 천천히 다시 해 봐요.'}</b>${h?`<p>‘<span class="en">${esc(h)}</span>’로 들렸어요.</p>`:''}<p>${near?why(w,h):T[w.t]}</p>`}
+function judgeSen(w,alts){const want=w.s.split(' ');let best=null;for(const a of alts){const h=norm(a);let from=0;const m=want.map(x=>{const k=norm(x)[0],i=h.findIndex((y,j)=>j>=from&&same(k,y));if(i<0)return 0;from=i+1;return 1});const n=m.reduce((x,y)=>x+y,0);if(!best||n>best.n)best={n,m}}
+ const all=best.n===want.length;return`<b class="${all?'ok':''}">${all?'문장을 아주 잘 읽으셨어요!':best.n>=want.length/2?'잘하고 있어요!':'천천히 다시 해 봐요.'}</b><p class="en">${want.map((x,i)=>`<span class="${best.m[i]?'ok':'no'}">${esc(x)}</span>`).join(' ')}</p>${all?'':'<p>초록 밑줄은 잘 들린 말이에요. 밑줄 없는 말을 다시 연습해 보세요.</p>'}`}
+function check(k){if(sr){const same=sr.k===k,r=sr.r;if(same){try{r.stop()}catch{}return}}
+ stopMic();hush();const C=window.SpeechRecognition||window.webkitSpeechRecognition,w=W[L.ids[L.i]];
+ if(!C){msg('<b>이 화면에서는 발음을 볼 수 없어요</b><p>크롬이나 사파리에서 열어 주세요. ‘내 목소리 녹음’으로 비교해 들으셔도 좋아요.</p>');return}
+ const r=new C();r.lang='en-US';r.maxAlternatives=5;r.interimResults=false;r.continuous=false;let got=false;const me=sr={k,r};labels();
+ const end=()=>{clearTimeout(tm);if(sr===me){sr=null;labels()}};
+ r.onresult=e=>{if(sr!==me)return;got=true;const a=[...e.results[0]].map(x=>x.transcript);msg(k==='w'?judgeWord(w,a):judgeSen(w,a))};
+ r.onerror=e=>{if(sr!==me)return;got=true;msg(e.error==='no-speech'?'<b>소리가 안 들렸어요</b><p>휴대폰 가까이에서 조금 크게 말해 보세요.</p>':e.error==='network'?'<b>인터넷 연결을 확인해 주세요</b><p>발음을 보려면 인터넷이 필요해요.</p>':NOMIC);end()};
+ r.onend=()=>{if(sr===me&&!got)msg('<b>잘 못 들었어요</b><p>버튼을 누르고 바로 다시 말해 보세요.</p>');end()};
+ const tm=setTimeout(()=>{try{r.stop()}catch{}},9000);
+ msg(`<b>지금 말해 보세요</b><p class="big">${k==='w'?w.rd:w.sr}</p><p class="en">${esc(k==='w'?w.en:w.s)}</p>`);
+ $('msg').scrollIntoView({block:'nearest'});try{r.start()}catch{end();msg(NOMIC)}}
+
+/* ---------- 알림 ---------- */
+const PRE=[['아침 9시','09:00'],['낮 2시','14:00'],['저녁 7시','19:00']];
+const stamp=(d,t)=>iso(d).replace(/-/g,'')+'T'+t.replace(':','')+'00';
+function voiceUI(){$('voices').querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.m===mode);if(b.dataset.m==='claude')b.hidden=!window.claude?.use})}
+function alarm(){voiceUI();$('time').value=S.time;$('presets').innerHTML=PRE.map(([l,t])=>`<button data-t="${t}">${l}</button>`).join('');
+ const s=stamp(plus(0),S.time),e=new Date();e.setHours(...S.time.split(':').map(Number),0,0);e.setMinutes(e.getMinutes()+15);const ends=stamp(e,String(e.getHours()).padStart(2,'0')+':'+String(e.getMinutes()).padStart(2,'0'));
+ $('gcal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('🌹 오늘의 영어 공부할 시간')+'&dates='+s+'/'+ends+'&recur='+encodeURIComponent('RRULE:FREQ=DAILY')+'&details='+encodeURIComponent('오늘의 영어 앱을 열어 천천히 따라 해 보세요. '+APP_URL)}
+const fold=l=>{const E=new TextEncoder();let o='',n=0;for(const c of l){const b=E.encode(c).length;if(n+b>73){o+='\r\n ';n=1}o+=c;n+=b}return o};
+const it=s=>s.replace(/[\\;,]/g,'\\$&').replace(/\n/g,'\\n');
+function ics(){const now=new Date(),nowS=now.toISOString().replace(/[-:]|\.\d+/g,''),o=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//todays-english//KO','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
+ const[h,m]=S.time.split(':').map(Number),from=now.getHours()*60+now.getMinutes()>=h*60+m?1:0;
+ for(let k=from;k<from+30;k++){const d=plus(k),ws=setAt(k).map(i=>W[i]);
+  o.push('BEGIN:VEVENT','UID:english-'+iso(d)+'@todays-english','DTSTAMP:'+nowS,'SEQUENCE:'+Math.floor(now/1000)%2e9,'DTSTART:'+stamp(d,S.time),'DURATION:PT15M','SUMMARY:'+it('🌹 '+ws.map(w=>`${w.rd}(${w.en}) ${w.ko}`).join(', ')),
+  'DESCRIPTION:'+it(ws.map(w=>`${w.rd} (${w.en}) ${w.ko}\n${w.sr}\n${w.s}\n${w.sk}`).join('\n\n')+(APP_URL?'\n\n앱 열기: '+APP_URL:'')),...(APP_URL?['URL:'+APP_URL]:[]),
+  'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+it('오늘의 영어: '+ws.map(w=>w.rd+' '+w.ko).join(', ')),'TRIGGER:PT0M','END:VALARM','END:VEVENT')}
+ o.push('END:VCALENDAR');return o.map(fold).join('\r\n')+'\r\n'}
+let dl=null;window.claude?.use?.('downloads').then(d=>dl=d,()=>{});
+async function getIcs(){const data=ics(),f='todays-english.ics';
+ if(dl){try{await dl.save({filename:f,data});$('icsmsg').textContent='받았어요. 파일을 열고 ‘추가’를 누르면 매일 단어 알림이 와요.'}catch{$('icsmsg').textContent='파일을 받지 못했어요. 다시 누르거나, 아래 구글 달력 버튼을 써 주세요.'}return}
+ if(window.claude?.use){$('icsmsg').textContent='이 화면에서는 파일을 받을 수 없어요. 아래 구글 달력 버튼을 써 주세요.';return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/calendar'}));a.download=f;a.click();$('icsmsg').textContent='받은 파일을 열고 ‘추가’를 눌러 주세요.'}
+let rang=null,shown=today();
+function tick(){const d=new Date(),t=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'),k=today()+t;
+ if(shown!==today()){shown=today();home()}
+ if(t===S.time&&rang!==k){rang=k;if(!$('learn').classList.contains('on')&&!$('ring').open){const ws=setAt(0).map(i=>W[i]);$('ringw').textContent='오늘의 단어: '+ws.map(w=>`${w.rd}(${w.ko})`).join(', ');$('ring').showModal();speak(ws[0].en,.5)}}}
+setInterval(tick,5000);
+
+/* ---------- 연결 ---------- */
+$('slow').innerHTML=I.spk+'천천히 듣기';$('norm').innerHTML=I.spk+'보통 빠르기';$('follow').innerHTML='따라 하기 (3번)';$('sslow').innerHTML=I.spk+'문장 듣기';labels();
+const cw=()=>W[L.ids[L.i]],on=(i,f)=>$(i).addEventListener('click',f);
+on('slow',()=>play(cw().en,.45));on('norm',()=>play(cw().en,.85));on('sslow',()=>play(cw().s,.55));on('follow',follow);on('rec',record);on('check',()=>check('w'));on('scheck',()=>check('s'));
+on('next',next);on('prev',()=>{L.i--;card();play(cw().en,.5)});on('quit',()=>{if(L.one)return show('words');S.cur=null;save();home();show('home')});
+on('start',()=>begin());on('again',()=>begin(L.off));on('more',()=>begin(L.off+L.ids.length));on('tohome',()=>{home();show('home')});
+on('count',e=>{const b=e.target.closest('[data-c]');if(b){const c=+b.dataset.c;setCount(c);$('count').children[c-1].focus()}});
+on('topic',e=>{const k=e.target.dataset.k;if(k){setTopic(k);$('topic').children[CATS.indexOf(k)].focus()}});on('fil',e=>{const k=e.target.dataset.k;if(k){fil=k;list();$('fd').open=false;$('fd').firstChild.focus()}});
+on('nav',e=>{const v=e.target.closest('button')?.dataset.v;if(!v)return;if(v==='home')home();if(v==='words')list();if(v==='alarm')alarm();show(v)});
+on('list',e=>{const b=e.target.closest('[data-i]');if(b){L={ids:[+b.dataset.i],i:0,off:0,one:true};show('learn');card();play(cw().en,.5)}});
+$('q').addEventListener('input',list);
+const setTime=t=>{if(!t)return;S.time=t;save();alarm()};
+$('time').addEventListener('change',e=>setTime(e.target.value));on('presets',e=>setTime(e.target.dataset.t));
+on('ics',getIcs);on('voices',async e=>{const b=e.target.closest('[data-m]');if(!b)return;hush();const my=job;mode=b.dataset.m;try{localStorage.setItem('todays-english-voice',mode)}catch{}voiceUI();
+ $('testmsg').textContent='소리를 준비하고 있어요.';const ok=await (mode==='device'?viaDevice:viaClaude)('rose',.5,my);if(my!==job)return;
+ $('testmsg').textContent=ok?'‘로우즈’ 하고 들렸나요? 안 들렸으면 음량을 올리거나 다른 목소리를 눌러 보세요.':'이 목소리는 여기서 쓸 수 없어요. 다른 목소리를 눌러 주세요.'});
+on('ringgo',()=>{$('ring').close();begin()});on('ringno',()=>{hush();$('ring').close()});
+home();alarm();
+if(!window.claude&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+// 마이크 허용 뒤 화면이 새로 열려도 하던 단어로 돌아옵니다.
+if(S.cur&&S.cur.d===today()&&S.cur.i<S.count&&Date.now()-S.at<6e5)begin(S.cur.off,S.cur.i,true);else show('home');
+}
+</script></body></html>
